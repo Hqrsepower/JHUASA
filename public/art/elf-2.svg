@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="g2-title">
+  <title id="g2-title">Afro Diva Spy — Black Christmas spy-elf with lush afro halo, emerald velvet sweater, gold hoops, and festive scarf</title>
+  <defs>
+    <radialGradient id="g2-bg" cx=".5" cy=".42" r=".66">
+      <stop stop-color="#375a4b"/>
+      <stop offset=".62" stop-color="#1e4035"/>
+      <stop offset="1" stop-color="#0f2820"/>
+    </radialGradient>
+    <linearGradient id="g2-skin" x1=".12" y1="0" x2=".92" y2="1">
+      <stop stop-color="#874f36"/>
+      <stop offset="1" stop-color="#512819"/>
+    </linearGradient>
+    <linearGradient id="g2-hat" x1="0" y1=".1" x2="1" y2=".9">
+      <stop stop-color="#d44d40"/>
+      <stop offset="1" stop-color="#942b26"/>
+    </linearGradient>
+    <linearGradient id="g2-velvet" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#276951"/>
+      <stop offset="1" stop-color="#133d2e"/>
+    </linearGradient>
+    <pattern id="g2-grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="3" r=".75" fill="#fff3d9" opacity=".16"/>
+      <circle cx="14" cy="11" r=".55" fill="#fff3d9" opacity=".24"/>
+      <circle cx="7" cy="16" r=".6" fill="#13201a" opacity=".32"/>
+      <circle cx="18" cy="5" r=".5" fill="#13201a" opacity=".36"/>
+    </pattern>
+    <path id="g2-spark" d="M0-14C1.6-3.8 3.8-1.6 14 0 3.8 1.6 1.6 3.8 0 14-1.6 3.8-3.8 1.6-14 0-3.8-1.6-1.6-3.8 0-14Z"/>
+    <path id="g2-fir" d="M0 0 15 28H8l19 27H17l21 26H-38l21-26H-27l19-27h-7Z"/>
+    <clipPath id="g2-clip"><circle cx="180" cy="180" r="152"/></clipPath>
+  </defs>
+
+  <ellipse cx="180" cy="336" rx="102" ry="8" fill="#081c15" opacity=".4"/>
+
+  <g clip-path="url(#g2-clip)">
+    <!-- Evergreen sky & grain -->
+    <rect x="26" y="26" width="308" height="308" fill="url(#g2-bg)"/>
+    <rect x="26" y="26" width="308" height="308" fill="url(#g2-grain)"/>
+
+    <!-- Inner decorative rings -->
+    <circle cx="180" cy="180" r="142" fill="none" stroke="#e4b979" stroke-width="1" opacity=".32"/>
+    <circle cx="180" cy="180" r="136" fill="none" stroke="#e4b979" stroke-width="1" stroke-dasharray="2 6" opacity=".28"/>
+
+    <!-- Snowy pine hills & firs -->
+    <path d="M26 270q44-32 96-20 70-44 146-8 42-8 70 26v70H26Z" fill="#2d4f43"/>
+    <path d="M26 292q50-22 112-10 56-18 94-9 56 0 106 19v46H26Z" fill="#406354"/>
+    <g fill="#618272" opacity=".58">
+      <use href="#g2-fir" transform="translate(64 178) scale(.58 .9)"/>
+      <use href="#g2-fir" transform="translate(298 168) scale(.64 .96)"/>
+      <use href="#g2-fir" transform="translate(268 214) scale(.42 .65)"/>
+    </g>
+    <g fill="#a4b698" opacity=".52">
+      <path d="m64 178 9 21-9-3-9 4Zm234-10 11 24-11-3-11 4Z"/>
+    </g>
+
+    <!-- Inner stars -->
+    <g fill="#f1d49c" opacity=".84">
+      <use href="#g2-spark" transform="translate(70 112) scale(.55)"/>
+      <use href="#g2-spark" transform="translate(292 104) scale(.66)"/>
+      <use href="#g2-spark" transform="translate(248 64) scale(.45)"/>
+      <use href="#g2-spark" transform="translate(62 214) scale(.4)"/>
+      <use href="#g2-spark" transform="translate(302 204) scale(.42)"/>
+      <circle cx="84" cy="78" r="1.9"/><circle cx="276" cy="74" r="1.7"/>
+      <circle cx="308" cy="156" r="1.7"/><circle cx="54" cy="166" r="1.6"/>
+    </g>
+
+    <!-- Voluminous round afro puff halo (back) -->
+    <path d="M104 128c-12-12-9-31 5-41-2-18 15-33 32-30 9-16 32-22 46-12 16-12 40-7 49 9 18-3 34 11 33 28 15 8 20 26 11 40 12 12 11 32-2 43 9 15 2 34-14 40 3 16-12 31-28 28-10 13-28 15-41 6-14 10-34 8-44-5-15 6-32-5-34-20-16-2-27-19-21-34-12-10-13-29-2-40-7-10-5-24 10-12Z" fill="#1e1a17" stroke="#141815" stroke-width="4.8" stroke-linejoin="round"/>
+    <!-- Lush curl texture arcs -->
+    <g fill="none" stroke="#4f3c2f" stroke-width="2.2" stroke-linecap="round" opacity=".82">
+      <path d="M110 116q-6-12 5-19m16-20q10-9 22-4m30-10q14-6 24 4m28 4q14 0 18 12"/>
+      <path d="M254 112q10 8 7 19m4 22q7 11-2 20m-148-15q-10 8-7 20m14 26q-4 11 6 16"/>
+      <path d="M242 194q8 10-2 18m-124-72q8-7 16-2m96-24q10-2 15 7"/>
+    </g>
+
+    <!-- Emerald velvet holiday sweater -->
+    <path d="M90 338q12-70 72-86h36q62 16 74 86Z" fill="url(#g2-velvet)" stroke="#16261f" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Velvet highlight fold -->
+    <path d="M104 334q14-50 48-68l8 68Z" fill="#327c60" opacity=".55"/>
+    <!-- Festive cream scalloped knit yoke trim -->
+    <path d="M112 288q14 12 28 0 14 12 28 0 12 10 24 0 14 12 28 0 14 12 28 0l5 16q-17 12-33 0-16 12-32 0-12 10-24 0-16 12-32 0-16 12-33 0Z" fill="#f7e6c1" stroke="#2a241d" stroke-width="3.2" stroke-linejoin="round"/>
+    <g fill="#d9a65d">
+      <polygon points="140,310 144,315 140,320 136,315"/>
+      <polygon points="180,312 184,317 180,322 176,317"/>
+      <polygon points="220,310 224,315 220,320 216,315"/>
+    </g>
+
+    <!-- Neck -->
+    <path d="M161 224q19 9 38 0l5 28-24 14-24-14Z" fill="#5e301f" stroke="#241914" stroke-width="4.2"/>
+
+    <!-- Pointed elf ears -->
+    <path d="M126 184c-16-4-32-13-37-30-2-6 1-9 7-7 15 4 24 8 33 17Zm108 0c16-4 32-13 37-30 2-6-1-9-7-7-15 4-24 8-33 17Z" fill="#7c462e" stroke="#221914" stroke-width="4.4" stroke-linejoin="round"/>
+    <path d="M101 160q12 4 19 11m139-11q-12 4-19 11" fill="none" stroke="#472215" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Gold hoop earrings -->
+    <circle cx="122" cy="196" r="13" fill="none" stroke="#f0c87d" stroke-width="3.6"/>
+    <circle cx="122" cy="196" r="13" fill="none" stroke="#8a5d27" stroke-width="1" opacity=".45"/>
+    <circle cx="238" cy="196" r="13" fill="none" stroke="#f0c87d" stroke-width="3.6"/>
+    <circle cx="238" cy="196" r="13" fill="none" stroke="#8a5d27" stroke-width="1" opacity=".45"/>
+
+    <!-- Face -->
+    <path d="M128 160q5-40 52-42 47 2 52 42 5 40-15 62-15 16-37 17-22-1-37-17-20-22-15-62Z" fill="url(#g2-skin)" stroke="#221914" stroke-width="4.8"/>
+    <!-- Soft face contour & warm highlight -->
+    <path d="M130 192q8 31 31 41 19 6 38-2 17-7 28-23-16 14-42 15-34 2-55-31Z" fill="#441f14" opacity=".42"/>
+    <ellipse cx="148" cy="194" rx="10" ry="4.5" fill="#ba4d42" opacity=".45"/>
+    <ellipse cx="212" cy="194" rx="10" ry="4.5" fill="#ba4d42" opacity=".45"/>
+
+    <!-- Baby hair curls along forehead -->
+    <path d="M130 148q12-18 50-19 38 1 50 19-10-12-26-10-10-10-24-4-14-6-24 4-16-2-26 10Z" fill="#1e1a17"/>
+
+    <!-- Tilted red-and-gold Santa cap on upper left -->
+    <g transform="rotate(-18 148 92)">
+      <path d="M98 102q10-42 42-52 34-10 56 18 10 12 12 24l-56 12Z" fill="url(#g2-hat)" stroke="#2c1d18" stroke-width="4.6" stroke-linejoin="round"/>
+      <!-- Gold ribbon stripe on hat -->
+      <path d="M132 52q16 14 26 42l12-2q-8-26-26-43Z" fill="#e4b979" opacity=".9"/>
+      <path d="M112 88q12-24 30-31" fill="none" stroke="#f08971" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+      <!-- Cream fur trim -->
+      <path d="M92 99c10-10 34-15 62-14 26 1 46 6 55 15 5 5 3 13-4 17-5 3-12 3-19 1-24-6-50-4-74 3-10 3-19 4-23-3-3-5-2-13 3-19Z" fill="#fff1cf" stroke="#2c231c" stroke-width="4.4"/>
+      <path d="M104 107q28-9 62-7" fill="none" stroke="#d5b68a" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Pom-pom on left tip -->
+      <circle cx="96" cy="60" r="14" fill="#fff0cc" stroke="#2c231c" stroke-width="4"/>
+      <path d="M90 56q4-5 10-3" fill="none" stroke="#e4b979" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Expressive brows -->
+    <path d="M142 162q11-7 22-3" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M196 158q12-6 23 1" fill="none" stroke="#1b1410" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Left eye: warm sparkling diva eye with lush winged lash -->
+    <ellipse cx="154" cy="177" rx="9.5" ry="6.8" fill="#fff6e8" stroke="#1f1713" stroke-width="2.2"/>
+    <circle cx="155" cy="177" r="6" fill="#29150d"/>
+    <circle cx="155" cy="177" r="2.8" fill="#120a07"/>
+    <circle cx="157.5" cy="174.5" r="2.1" fill="#ffffff"/>
+    <circle cx="152.5" cy="179" r="1" fill="#fff3d9"/>
+    <path d="M142 175q12-9 23-3m-23 3-5-4m2 0-3-3" fill="none" stroke="#1a120f" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Right eye: playful confident wink with wing lash -->
+    <path d="M196 178q11-9 22 0" fill="none" stroke="#1a120f" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M217 177l6-4m-4 6 5-1" fill="none" stroke="#1a120f" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M179 180q-5 11-1 15 4 3 10 0" fill="none" stroke="#421e13" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Radiant confident smile -->
+    <path d="M161 206q19 13 38 0-6 18-19 18-13 0-19-18Z" fill="#5e2120" stroke="#361613" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M164 208q16 8 32 0-4 8-16 8-12 0-16-8Z" fill="#fff4df"/>
+    <path d="M171 219q9 4 18 0" fill="none" stroke="#b65249" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Lush festive red-and-gold scarf she peeks over -->
+    <path d="M112 246q68 18 136 0 12-2 15 10l4 24q-84 22-174 0l4-24q3-12 15-10Z" fill="#b83b33" stroke="#261b17" stroke-width="4.6" stroke-linejoin="round"/>
+    <!-- Scarf gold & cream stripes -->
+    <path d="M116 258q64 16 128 0" fill="none" stroke="#e4b979" stroke-width="4" stroke-linecap="round"/>
+    <path d="M114 270q66 15 132 0" fill="none" stroke="#f7e6c1" stroke-width="2.4" stroke-dasharray="10 8" stroke-linecap="round"/>
+    <!-- Draped scarf tail on right -->
+    <path d="M218 268q24 4 32 20l10 48-34 4-14-56Z" fill="#a2312a" stroke="#261b17" stroke-width="4.4" stroke-linejoin="round"/>
+    <path d="M220 296l31-2m-28 14 31-2" fill="none" stroke="#e4b979" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M230 330v12m8-12v12m8-13v12" fill="none" stroke="#f2cf8c" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Hand peeking playfully on scarf edge -->
+    <path d="M114 278q8-16 18-12 6 3 2 11 9-4 12 3 2 7-7 12 6 2 4 8-4 8-19 5-13-2-15-15Z" fill="url(#g2-skin)" stroke="#2c1912" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M134 278l-9 9m14-1-10 8" fill="none" stroke="#472215" stroke-width="1.8" stroke-linecap="round"/>
+
+    <rect x="26" y="26" width="308" height="308" fill="url(#g2-grain)" opacity=".3"/>
+  </g>
+
+  <!-- Antique gold medallion border -->
+  <circle cx="180" cy="180" r="152" fill="none" stroke="#e4b979" stroke-width="2.8"/>
+  <circle cx="180" cy="180" r="147" fill="none" stroke="#d4a969" stroke-width="1" opacity=".42"/>
+
+  <!-- Outer corner sparkles -->
+  <g fill="#e6ba76">
+    <use href="#g2-spark" transform="translate(318 68) scale(.9)"/>
+    <use href="#g2-spark" transform="translate(42 72) scale(.66)"/>
+    <use href="#g2-spark" transform="translate(322 280) scale(.56)"/>
+    <use href="#g2-spark" transform="translate(40 284) scale(.48)"/>
+    <circle cx="298" cy="48" r="2.2"/><circle cx="60" cy="52" r="2"/>
+    <circle cx="332" cy="260" r="1.9"/><circle cx="30" cy="264" r="1.8"/>
+  </g>
+</svg>

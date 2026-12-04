@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="g6-title">
+  <title id="g6-title">Waves &amp; Bowtie Gentleman — Black Christmas spy-elf with crisp waves, neat beard, crimson bowtie, pine blazer, and Santa hat</title>
+  <defs>
+    <radialGradient id="g6-bg" cx=".46" cy=".42" r=".66">
+      <stop stop-color="#345649"/>
+      <stop offset=".62" stop-color="#1c3d32"/>
+      <stop offset="1" stop-color="#0d251d"/>
+    </radialGradient>
+    <linearGradient id="g6-skin" x1=".12" y1="0" x2=".92" y2="1">
+      <stop stop-color="#7c4830"/>
+      <stop offset="1" stop-color="#472316"/>
+    </linearGradient>
+    <linearGradient id="g6-hat" x1="0" y1=".1" x2="1" y2=".9">
+      <stop stop-color="#d24d3f"/>
+      <stop offset="1" stop-color="#922b25"/>
+    </linearGradient>
+    <linearGradient id="g6-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f8dea2"/>
+      <stop offset=".5" stop-color="#e4b979"/>
+      <stop offset="1" stop-color="#b47f3f"/>
+    </linearGradient>
+    <pattern id="g6-grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="3" r=".75" fill="#fff3d9" opacity=".16"/>
+      <circle cx="13" cy="12" r=".55" fill="#fff3d9" opacity=".24"/>
+      <circle cx="7" cy="17" r=".6" fill="#13201a" opacity=".32"/>
+      <circle cx="18" cy="5" r=".5" fill="#13201a" opacity=".36"/>
+    </pattern>
+    <path id="g6-spark" d="M0-14C1.6-3.8 3.8-1.6 14 0 3.8 1.6 1.6 3.8 0 14-1.6 3.8-3.8 1.6-14 0-3.8-1.6-1.6-3.8 0-14Z"/>
+    <path id="g6-fir" d="M0 0 15 28H8l19 27H17l21 26H-38l21-26H-27l19-27h-7Z"/>
+    <clipPath id="g6-clip"><circle cx="180" cy="180" r="152"/></clipPath>
+  </defs>
+
+  <ellipse cx="180" cy="336" rx="102" ry="8" fill="#081c15" opacity=".4"/>
+
+  <g clip-path="url(#g6-clip)">
+    <!-- Evergreen sky & grain -->
+    <rect x="26" y="26" width="308" height="308" fill="url(#g6-bg)"/>
+    <rect x="26" y="26" width="308" height="308" fill="url(#g6-grain)"/>
+
+    <!-- Inner decorative rings -->
+    <circle cx="180" cy="180" r="142" fill="none" stroke="#e4b979" stroke-width="1" opacity=".32"/>
+    <circle cx="180" cy="180" r="136" fill="none" stroke="#e4b979" stroke-width="1" stroke-dasharray="2 6" opacity=".28"/>
+
+    <!-- Snowy pine hills & firs -->
+    <path d="M26 268q44-34 96-20 72-46 146-8 42-8 70 28v70H26Z" fill="#2c4e42"/>
+    <path d="M26 292q52-22 114-10 54-18 92-8 56 0 106 18v46H26Z" fill="#3e6052"/>
+    <g fill="#5f8070" opacity=".58">
+      <use href="#g6-fir" transform="translate(64 172) scale(.6 .94)"/>
+      <use href="#g6-fir" transform="translate(94 210) scale(.42 .66)"/>
+      <use href="#g6-fir" transform="translate(296 168) scale(.66 .98)"/>
+    </g>
+    <g fill="#a4b698" opacity=".5">
+      <path d="m64 172 10 22-10-3-10 4Zm232-4 11 24-11-3-11 4Z"/>
+    </g>
+
+    <!-- Inner stars -->
+    <g fill="#f1d49c" opacity=".82">
+      <use href="#g6-spark" transform="translate(76 116) scale(.56)"/>
+      <use href="#g6-spark" transform="translate(118 68) scale(.44)"/>
+      <use href="#g6-spark" transform="translate(284 100) scale(.66)"/>
+      <use href="#g6-spark" transform="translate(298 196) scale(.42)"/>
+      <use href="#g6-spark" transform="translate(60 208) scale(.38)"/>
+      <circle cx="90" cy="84" r="1.8"/><circle cx="256" cy="70" r="1.8"/>
+      <circle cx="304" cy="150" r="1.6"/><circle cx="52" cy="160" r="1.7"/>
+    </g>
+
+    <!-- Pine-green tailored holiday blazer -->
+    <path d="M80 338q16-74 82-90h36q66 16 82 90Z" fill="#1a4336" stroke="#13221c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M88 336q16-62 70-80l-6 80Z" fill="#295747"/>
+    <path d="M202 256q54 18 70 80h-64Z" fill="#214c3d"/>
+
+    <!-- Crisp cream dress shirt front -->
+    <path d="M150 246h60l-14 92h-32Z" fill="#fff4dc" stroke="#251f19" stroke-width="4"/>
+    <!-- Blazer lapels -->
+    <path d="M152 246l-28 24 14 14-12 10 46 44-16-66Zm56 0 28 24-14 14 12 10-46 44 16-66Z" fill="#1f4d3d" stroke="#13221c" stroke-width="4.4" stroke-linejoin="round"/>
+    <!-- Gold & crimson pocket square -->
+    <path d="M226 300l14-12 12 6 8-6 4 12Z" fill="#c83f36" stroke="#241915" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M224 301h42" stroke="#e4b979" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Neck -->
+    <path d="M158 228q22 10 44 0l6 24-28 18-28-18Z" fill="#592e1e" stroke="#221814" stroke-width="4.4"/>
+    <!-- Crisp cream dress shirt collar -->
+    <path d="M154 242l-14 15 36 16-8-26Zm52 0 14 15-36 16 8-26Z" fill="#fff6e2" stroke="#251f19" stroke-width="3.8" stroke-linejoin="round"/>
+
+    <!-- Dapper crimson satin holiday bowtie -->
+    <g transform="translate(180 264)">
+      <path d="M-4-4l-26-14q-7-2-7 14 0 16 7 14l26-14Z" fill="#c43830" stroke="#291815" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M4-4l26-14q7-2 7 14 0 16-7 14L4-4Z" fill="#c43830" stroke="#291815" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M-24-4l16 3m24-3-16 3" stroke="#85221d" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="-8" y="-9" width="16" height="18" rx="4" fill="#d94e43" stroke="#291815" stroke-width="3.4"/>
+      <circle cx="0" cy="0" r="3" fill="url(#g6-gold)"/>
+    </g>
+
+    <!-- Pointed elf ears -->
+    <path d="M124 184c-18-4-34-13-40-31-2-6 1-9 7-7 16 4 25 8 34 17Zm112 0c18-4 34-13 40-31 2-6-1-9-7-7-16 4-25 8-34 17Z" fill="#703e28" stroke="#211813" stroke-width="4.4" stroke-linejoin="round"/>
+    <path d="M97 159q13 4 21 12m145-12q-13 4-21 12" fill="none" stroke="#421f13" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Face -->
+    <path d="M124 158q6-42 56-44 50 2 56 44 6 42-15 65-16 18-41 19-25-1-41-19-21-23-15-65Z" fill="url(#g6-skin)" stroke="#211813" stroke-width="4.8"/>
+    <path d="M126 190q7 32 32 42 22 7 44 0 21-8 31-25-16 14-45 15-38 2-62-32Z" fill="#3e1d12" opacity=".42"/>
+
+    <!-- Crisp tapered 360 waves -->
+    <path d="M123 162q-2-32 15-46 18-13 42-13 24 0 42 13 17 14 15 46l-7-2-2-22q-48-11-96 0l-2 22Z" fill="#1b1815" stroke="#151513" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Tapered fade & sleek wave ripples -->
+    <g fill="none" stroke="#4c3a2d" stroke-width="1.9" stroke-linecap="round" opacity=".88">
+      <path d="M142 126q18-6 38-6 20 0 38 6"/>
+      <path d="M148 118q16-6 32-6 16 0 32 6"/>
+      <path d="M156 111q12-4 24-4 12 0 24 4"/>
+    </g>
+
+    <!-- Classic red Santa hat tilted slightly back/right -->
+    <g transform="rotate(10 185 104)">
+      <path d="M124 104q10-46 48-58 38-11 70 16 14 12 24 26-16-4-32 4-11 6-14 20l-6 10Z" fill="url(#g6-hat)" stroke="#2c1d18" stroke-width="4.8" stroke-linejoin="round"/>
+      <path d="M164 56q26-6 48 16-14 4-18 18-6-18-30-34Z" fill="#7c2520" opacity=".55"/>
+      <path d="M140 88q14-26 38-34" fill="none" stroke="#f08971" stroke-width="2.4" stroke-linecap="round" opacity=".72"/>
+      <!-- Plush cream fur cuff -->
+      <path d="M118 104c10-12 36-18 66-18 32 0 58 5 68 15 6 6 5 15-2 20-5 4-12 4-19 2-28-7-62-6-90 1-11 2-21 6-27-2-4-6-3-14 4-18Z" fill="#fff1cf" stroke="#2c231c" stroke-width="4.5"/>
+      <path d="M130 113q34-10 72-8m16 2q12 2 22 6" fill="none" stroke="#d5b68a" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Fluffy pom-pom -->
+      <path d="M266 80c7-5 15-4 19 2 7 1 12 8 10 15 4 6 1 14-4 17-2 7-10 10-16 8-7 3-14 0-17-6-7-2-10-9-8-15-4-8 3-17 10-17 2-2 4-3 6-4Z" fill="#fff0cc" stroke="#2c231c" stroke-width="4"/>
+      <path d="M265 98q-1 7 5 10" fill="none" stroke="#d6b78d" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Neat groomed beard & mustache/goatee -->
+    <path d="M126 184q3 34 22 50 15 11 32 11 17 0 32-11 19-16 22-50l-6 1q-4 25-18 37-12 10-30 10-18 0-30-10-14-12-18-37Z" fill="#1a1714"/>
+    <!-- Mustache & chin goatee -->
+    <path d="M158 206q22-11 44 0 2 5-3 6-19-8-38 0-5-1-3-6Z" fill="#1a1714"/>
+    <path d="M168 228q12 6 24 0l-4 12q-8 3-16 0Z" fill="#1a1714"/>
+
+    <!-- Dapper raised-eyebrow expression -->
+    <path d="M140 153q13-11 26-2" fill="none" stroke="#17120e" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M196 158q12-4 24 0" fill="none" stroke="#17120e" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- Charismatic suave eyes -->
+    <ellipse cx="154" cy="173" rx="9.2" ry="6.2" fill="#fff6e8" stroke="#1c1410" stroke-width="2.2"/>
+    <circle cx="155" cy="173.5" r="5.4" fill="#28140c"/>
+    <circle cx="155" cy="173.5" r="2.5" fill="#100906"/>
+    <circle cx="157.5" cy="171.2" r="1.9" fill="#ffffff"/>
+    <path d="M144 170q10-6 21-1" fill="none" stroke="#17110d" stroke-width="2.5" stroke-linecap="round"/>
+
+    <ellipse cx="206" cy="173" rx="9.2" ry="5.8" fill="#fff6e8" stroke="#1c1410" stroke-width="2.2"/>
+    <circle cx="205" cy="173.5" r="5.3" fill="#28140c"/>
+    <circle cx="205" cy="173.5" r="2.4" fill="#100906"/>
+    <circle cx="207.5" cy="171.2" r="1.9" fill="#ffffff"/>
+    <path d="M195 169q11-5 21 1" fill="none" stroke="#17110d" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Sculpted nose -->
+    <path d="M179 178q-5 12-1 16 4 3 10 0" fill="none" stroke="#3e1d12" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M174 191q-3 2-1 4m16-4q3 2 1 4" fill="none" stroke="#472215" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Cool charismatic grin -->
+    <path d="M162 211q19 10 38-4-5 16-20 17-12 0-18-13Z" fill="#4f201b"/>
+    <path d="M165 212q16 6 33-3-3 7-16 8-10 0-17-5Z" fill="#fff5e0"/>
+
+    <rect x="26" y="26" width="308" height="308" fill="url(#g6-grain)" opacity=".3"/>
+  </g>
+
+  <!-- Antique gold medallion border -->
+  <circle cx="180" cy="180" r="152" fill="none" stroke="#e4b979" stroke-width="2.8"/>
+  <circle cx="180" cy="180" r="147" fill="none" stroke="#d4a969" stroke-width="1" opacity=".42"/>
+
+  <!-- Outer corner sparkles -->
+  <g fill="#e6ba76">
+    <use href="#g6-spark" transform="translate(318 66) scale(.92)"/>
+    <use href="#g6-spark" transform="translate(42 74) scale(.62)"/>
+    <use href="#g6-spark" transform="translate(324 278) scale(.56)"/>
+    <use href="#g6-spark" transform="translate(38 284) scale(.48)"/>
+    <circle cx="298" cy="46" r="2.2"/><circle cx="60" cy="52" r="1.9"/>
+    <circle cx="332" cy="258" r="1.9"/><circle cx="28" cy="262" r="1.8"/>
+  </g>
+</svg>

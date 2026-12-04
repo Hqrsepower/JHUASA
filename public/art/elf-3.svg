@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="g3-title">
+  <title id="g3-title">Locs Strategist — Black Christmas spy-elf with gold-cuffed locs, knit beanie, round gold glasses, and magnifying glass</title>
+  <defs>
+    <radialGradient id="g3-bg" cx=".45" cy=".42" r=".66">
+      <stop stop-color="#385b4c"/>
+      <stop offset=".62" stop-color="#1f4135"/>
+      <stop offset="1" stop-color="#0f281f"/>
+    </radialGradient>
+    <linearGradient id="g3-skin" x1=".1" y1="0" x2=".92" y2="1">
+      <stop stop-color="#ca8a5c"/>
+      <stop offset="1" stop-color="#915435"/>
+    </linearGradient>
+    <linearGradient id="g3-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f9dfa4"/>
+      <stop offset=".5" stop-color="#e4b979"/>
+      <stop offset="1" stop-color="#b47f3f"/>
+    </linearGradient>
+    <linearGradient id="g3-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#dff2eb" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7fb5a3" stop-opacity=".28"/>
+    </linearGradient>
+    <pattern id="g3-grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r=".75" fill="#fff3d9" opacity=".16"/>
+      <circle cx="14" cy="13" r=".55" fill="#fff3d9" opacity=".24"/>
+      <circle cx="6" cy="17" r=".6" fill="#13201a" opacity=".32"/>
+      <circle cx="18" cy="4" r=".5" fill="#13201a" opacity=".36"/>
+    </pattern>
+    <path id="g3-spark" d="M0-14C1.6-3.8 3.8-1.6 14 0 3.8 1.6 1.6 3.8 0 14-1.6 3.8-3.8 1.6-14 0-3.8-1.6-1.6-3.8 0-14Z"/>
+    <path id="g3-fir" d="M0 0 15 28H8l19 27H17l21 26H-38l21-26H-27l19-27h-7Z"/>
+    <clipPath id="g3-clip"><circle cx="180" cy="180" r="152"/></clipPath>
+    <clipPath id="g3-beanie">
+      <path d="M122 134q4-54 58-58 54 4 58 58Z"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="180" cy="336" rx="102" ry="8" fill="#081c15" opacity=".4"/>
+
+  <g clip-path="url(#g3-clip)">
+    <!-- Evergreen sky & grain -->
+    <rect x="26" y="26" width="308" height="308" fill="url(#g3-bg)"/>
+    <rect x="26" y="26" width="308" height="308" fill="url(#g3-grain)"/>
+
+    <!-- Inner decorative rings -->
+    <circle cx="180" cy="180" r="142" fill="none" stroke="#e4b979" stroke-width="1" opacity=".32"/>
+    <circle cx="180" cy="180" r="136" fill="none" stroke="#e4b979" stroke-width="1" stroke-dasharray="2 6" opacity=".28"/>
+
+    <!-- Snowy pine hills & firs -->
+    <path d="M26 266q48-34 100-22 68-44 142-6 44-8 70 28v72H26Z" fill="#2e5144"/>
+    <path d="M26 290q54-22 116-10 54-18 92-8 56 0 104 18v48H26Z" fill="#416455"/>
+    <g fill="#618272" opacity=".58">
+      <use href="#g3-fir" transform="translate(62 172) scale(.6 .92)"/>
+      <use href="#g3-fir" transform="translate(92 212) scale(.42 .65)"/>
+      <use href="#g3-fir" transform="translate(298 166) scale(.64 .98)"/>
+    </g>
+    <g fill="#a4b698" opacity=".5">
+      <path d="m62 172 10 22-10-3-10 4Zm236-6 11 25-11-3-11 4Z"/>
+    </g>
+
+    <!-- Inner stars -->
+    <g fill="#f1d49c" opacity=".82">
+      <use href="#g3-spark" transform="translate(74 116) scale(.56)"/>
+      <use href="#g3-spark" transform="translate(286 106) scale(.62)"/>
+      <use href="#g3-spark" transform="translate(116 64) scale(.42)"/>
+      <use href="#g3-spark" transform="translate(250 66) scale(.46)"/>
+      <use href="#g3-spark" transform="translate(58 214) scale(.38)"/>
+      <circle cx="88" cy="84" r="1.8"/><circle cx="272" cy="80" r="1.8"/>
+      <circle cx="304" cy="158" r="1.6"/><circle cx="302" cy="222" r="1.7"/>
+    </g>
+
+    <!-- Back layer of shoulder-length locs -->
+    <g fill="#1c1815" stroke="#141814" stroke-width="3.6" stroke-linecap="round">
+      <path d="M126 154q-24 44-24 114c0 10 12 10 14 0 4-36 12-74 22-108Z"/>
+      <path d="M234 154q24 44 24 114c0 10-12 10-14 0-4-36-12-74-22-108Z"/>
+    </g>
+
+    <!-- Strategist forest tweed jacket & cream collar -->
+    <path d="M88 338q14-70 74-86h36q62 16 74 86Z" fill="#214639" stroke="#16251e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M96 336q14-58 64-76l-4 76Z" fill="#315d4c"/>
+    <path d="M198 260q50 18 64 76h-60Z" fill="#284f40"/>
+    <!-- Burgundy knit vest & tie -->
+    <path d="M150 250h60l-12 88h-36Z" fill="#8d2d30" stroke="#1d241e" stroke-width="4"/>
+    <path d="M174 268l6 10 6-10 4 58-10 10-10-10Z" fill="#b84239" stroke="#2c1d18" stroke-width="2.6"/>
+
+    <!-- Neck -->
+    <path d="M161 228q19 10 38 0l5 26-24 16-24-16Z" fill="#9a5c3c" stroke="#2a1d17" stroke-width="4.2"/>
+    <!-- Crisp cream shirt collar -->
+    <path d="M156 244l-14 14 38 22-10-28Zm48 0 14 14-38 22 10-28Z" fill="#f7e8c7" stroke="#2a221b" stroke-width="3.8" stroke-linejoin="round"/>
+
+    <!-- Pointed elf ears -->
+    <path d="M126 184c-17-4-33-13-38-30-2-6 1-9 7-7 15 4 24 8 33 17Zm108 0c17-4 33-13 38-30 2-6-1-9-7-7-15 4-24 8-33 17Z" fill="#ba794e" stroke="#2a1d17" stroke-width="4.4" stroke-linejoin="round"/>
+    <path d="M100 160q12 4 20 11m140-11q-12 4-20 11" fill="none" stroke="#7b432a" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Face -->
+    <path d="M128 158q6-40 52-42 46 2 52 42 5 42-15 65-15 16-37 17-22-1-37-17-20-23-15-65Z" fill="url(#g3-skin)" stroke="#2a1d17" stroke-width="4.8"/>
+    <path d="M130 192q8 32 32 42 18 6 36-2 17-7 28-23-16 14-42 15-34 2-54-32Z" fill="#7d4329" opacity=".4"/>
+    <ellipse cx="147" cy="198" rx="9" ry="4" fill="#c75e4d" opacity=".36"/>
+    <ellipse cx="213" cy="198" rx="9" ry="4" fill="#c75e4d" opacity=".36"/>
+
+    <!-- Front shoulder-length locs with gold cuffs -->
+    <g fill="#231e1a" stroke="#161412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left locs (3 sculpted strands) -->
+      <path d="M136 134q-16 26-18 68-2 32 1 56c2 8 11 8 12-1 2-30 4-58 11-84Z"/>
+      <path d="M126 140q-20 32-20 84 0 26 3 46c2 8 11 7 12-2 2-32 4-66 11-98Z"/>
+      <path d="M116 150q-18 32-16 78 1 22 4 38c2 7 10 6 11-2 1-28 2-58 8-88Z"/>
+      <!-- Right locs (3 sculpted strands) -->
+      <path d="M224 134q16 26 18 68 2 32-1 56c-2 8-11 8-12-1-2-30-4-58-11-84Z"/>
+      <path d="M234 140q20 32 20 84 0 26-3 46c-2 8-11 7-12-2-2-32-4-66-11-98Z"/>
+      <path d="M244 150q18 32 16 78-1 22-4 38c-2 7-10 6-11-2-1-28-2-58-8-88Z"/>
+    </g>
+    <!-- Loc twist highlights -->
+    <g fill="none" stroke="#5b4636" stroke-width="1.9" stroke-linecap="round">
+      <path d="M118 196l8 4m-10 18 9 4m-8 18 9 4m-18-32 8 4m-8 18 8 4"/>
+      <path d="M242 196l-8 4m10 18-9 4m8 18-9 4m18-32-8 4m8 18-8 4"/>
+    </g>
+    <!-- Gleaming gold loc cuffs -->
+    <g fill="url(#g3-gold)" stroke="#5c3d18" stroke-width="1.5">
+      <rect x="112" y="210" width="13" height="7.5" rx="3" transform="rotate(6 118 214)"/>
+      <rect x="103" y="242" width="13" height="7.5" rx="3" transform="rotate(3 109 246)"/>
+      <rect x="235" y="206" width="13" height="7.5" rx="3" transform="rotate(-6 241 210)"/>
+      <rect x="244" y="236" width="13" height="7.5" rx="3" transform="rotate(-3 250 240)"/>
+    </g>
+
+    <!-- Cozy red-and-cream striped knit beanie -->
+    <circle cx="180" cy="60" r="16" fill="#fff0cc" stroke="#2c231c" stroke-width="4.2"/>
+    <path d="M172 56q7-7 16-2m-14 10q8 4 15-2" fill="none" stroke="#d5b68a" stroke-width="2" stroke-linecap="round"/>
+
+    <g clip-path="url(#g3-beanie)">
+      <rect x="116" y="70" width="128" height="72" fill="#c23f35"/>
+      <path d="M114 94q66-14 132 0v14q-66-14-132 0Z" fill="#f7e6c1"/>
+      <path d="M114 118q66-14 132 0v14q-66-14-132 0Z" fill="#f7e6c1"/>
+      <path d="M114 108q66-14 132 0" fill="none" stroke="#e4b979" stroke-width="2.5"/>
+    </g>
+    <path d="M122 134q4-54 58-58 54 4 58 58Z" fill="none" stroke="#2c1e19" stroke-width="4.6" stroke-linejoin="round"/>
+    <!-- Ribbed fold-over cuff -->
+    <path d="M116 130c14-12 44-16 64-16 20 0 50 4 64 16 5 5 4 16-2 21-4 4-11 4-18 2-26-7-62-7-88 0-7 2-14 2-18-2-6-5-7-16-2-21Z" fill="#a8322b" stroke="#2c1e19" stroke-width="4.5"/>
+    <g stroke="#d96759" stroke-width="2.2" stroke-linecap="round" opacity=".75">
+      <path d="M132 126l-2 20m16-23-1 21m16-23v21m18-22v21m18-21v21m16-20 1 21m16-18 2 20"/>
+    </g>
+
+    <!-- Thoughtful eyebrows (one cleverly raised) -->
+    <path d="M142 161q11-5 22-1" fill="none" stroke="#251a14" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M196 156q12-8 23-1" fill="none" stroke="#251a14" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Eyes behind glasses -->
+    <ellipse cx="154" cy="177" rx="8.8" ry="6.2" fill="#fff6e8" stroke="#221914" stroke-width="2.1"/>
+    <circle cx="156" cy="177" r="5.3" fill="#29160d"/>
+    <circle cx="156" cy="177" r="2.4" fill="#120a07"/>
+    <circle cx="158" cy="174.8" r="1.9" fill="#ffffff"/>
+
+    <ellipse cx="206" cy="177" rx="8.8" ry="6.2" fill="#fff6e8" stroke="#221914" stroke-width="2.1"/>
+    <circle cx="208" cy="177" r="5.3" fill="#29160d"/>
+    <circle cx="208" cy="177" r="2.4" fill="#120a07"/>
+    <circle cx="210" cy="174.8" r="1.9" fill="#ffffff"/>
+
+    <!-- Round gold wire glasses -->
+    <circle cx="154" cy="178" r="18" fill="#dfefe8" fill-opacity=".14" stroke="#e6bc75" stroke-width="3.4"/>
+    <circle cx="206" cy="178" r="18" fill="#dfefe8" fill-opacity=".14" stroke="#e6bc75" stroke-width="3.4"/>
+    <path d="M172 177q8-5 16 0m-52-2-10-3m110 3 10-3" fill="none" stroke="#e6bc75" stroke-width="3" stroke-linecap="round"/>
+    <path d="M143 170q5-6 12-6m40 6q5-6 12-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+    <!-- Nose -->
+    <path d="M179 183q-5 11-1 15 4 3 10 0" fill="none" stroke="#6c3923" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Clever smirk -->
+    <path d="M164 214q16 8 34-4" fill="none" stroke="#4a2216" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M196 207q4 2 3 6" fill="none" stroke="#6c3923" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Golden magnifying glass held up -->
+    <g transform="translate(242 252) rotate(-18)">
+      <!-- Handle -->
+      <rect x="-5.5" y="24" width="11" height="42" rx="5" fill="#6b3222" stroke="#261813" stroke-width="3.4"/>
+      <rect x="-6.5" y="22" width="13" height="8" rx="2.5" fill="url(#g3-gold)" stroke="#4c3115" stroke-width="2"/>
+      <!-- Lens & rim -->
+      <circle cx="0" cy="0" r="24" fill="url(#g3-glass)" stroke="url(#g3-gold)" stroke-width="5.5"/>
+      <circle cx="0" cy="0" r="26.5" fill="none" stroke="#3c2814" stroke-width="1.6"/>
+      <path d="M-13 -9q6-9 16-8" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity=".78"/>
+      <circle cx="-11" cy="7" r="2.2" fill="#ffffff" opacity=".6"/>
+    </g>
+    <!-- Hand holding magnifying glass handle -->
+    <path d="M236 286q8-12 19-9 7 2 3 11 9-3 11 4 2 7-8 11 5 3 2 9-6 7-20 4-11-3-11-16Z" fill="url(#g3-skin)" stroke="#3e2418" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M255 289l-10 8m12 3-10 6" fill="none" stroke="#6c3923" stroke-width="1.8" stroke-linecap="round"/>
+
+    <rect x="26" y="26" width="308" height="308" fill="url(#g3-grain)" opacity=".3"/>
+  </g>
+
+  <!-- Antique gold medallion border -->
+  <circle cx="180" cy="180" r="152" fill="none" stroke="#e4b979" stroke-width="2.8"/>
+  <circle cx="180" cy="180" r="147" fill="none" stroke="#d4a969" stroke-width="1" opacity=".42"/>
+
+  <!-- Outer corner sparkles -->
+  <g fill="#e6ba76">
+    <use href="#g3-spark" transform="translate(318 66) scale(.88)"/>
+    <use href="#g3-spark" transform="translate(42 74) scale(.64)"/>
+    <use href="#g3-spark" transform="translate(324 278) scale(.54)"/>
+    <use href="#g3-spark" transform="translate(38 282) scale(.52)"/>
+    <circle cx="298" cy="46" r="2.1"/><circle cx="60" cy="52" r="1.9"/>
+    <circle cx="332" cy="256" r="1.9"/><circle cx="30" cy="260" r="1.8"/>
+  </g>
+</svg>

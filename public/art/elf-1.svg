@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="g1-title">
+  <title id="g1-title">Cool Agent — Black Christmas spy-elf with high-top fade, aviator shades, and gold star badge</title>
+  <defs>
+    <radialGradient id="g1-bg" cx=".46" cy=".42" r=".66">
+      <stop stop-color="#355748"/>
+      <stop offset=".62" stop-color="#1d3e33"/>
+      <stop offset="1" stop-color="#0e261e"/>
+    </radialGradient>
+    <linearGradient id="g1-skin" x1=".1" y1="0" x2=".92" y2="1">
+      <stop stop-color="#b5704e"/>
+      <stop offset="1" stop-color="#7c422e"/>
+    </linearGradient>
+    <linearGradient id="g1-hat" x1=".05" y1=".1" x2=".95" y2=".92">
+      <stop stop-color="#d65445"/>
+      <stop offset="1" stop-color="#962f28"/>
+    </linearGradient>
+    <linearGradient id="g1-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7dca0"/>
+      <stop offset=".5" stop-color="#e4b979"/>
+      <stop offset="1" stop-color="#b88444"/>
+    </linearGradient>
+    <pattern id="g1-grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r=".75" fill="#fff3d9" opacity=".16"/>
+      <circle cx="13" cy="12" r=".55" fill="#fff3d9" opacity=".24"/>
+      <circle cx="7" cy="17" r=".6" fill="#13201a" opacity=".32"/>
+      <circle cx="18" cy="5" r=".5" fill="#13201a" opacity=".36"/>
+    </pattern>
+    <path id="g1-spark" d="M0-14C1.6-3.8 3.8-1.6 14 0 3.8 1.6 1.6 3.8 0 14-1.6 3.8-3.8 1.6-14 0-3.8-1.6-1.6-3.8 0-14Z"/>
+    <path id="g1-fir" d="M0 0 15 28H8l19 27H17l21 26H-38l21-26H-27l19-27h-7Z"/>
+    <clipPath id="g1-clip"><circle cx="180" cy="180" r="152"/></clipPath>
+    <clipPath id="g1-lens">
+      <path d="M126 169c12-6 33-7 45-3 5 2 4 12 2 18-3 12-11 18-23 18-14 0-24-7-28-19-3-7-3-11 4-14Zm62-2c12-6 33-6 45-1 5 2 5 7 3 13-3 14-12 23-26 24-13 1-21-6-24-15-3-7-5-18 2-21Z"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="180" cy="336" rx="102" ry="8" fill="#081c15" opacity=".4"/>
+
+  <g clip-path="url(#g1-clip)">
+    <!-- Evergreen sky & grain -->
+    <rect x="26" y="26" width="308" height="308" fill="url(#g1-bg)"/>
+    <rect x="26" y="26" width="308" height="308" fill="url(#g1-grain)"/>
+
+    <!-- Inner decorative rings -->
+    <circle cx="180" cy="180" r="142" fill="none" stroke="#e4b979" stroke-width="1" opacity=".32"/>
+    <circle cx="180" cy="180" r="136" fill="none" stroke="#e4b979" stroke-width="1" stroke-dasharray="2 6" opacity=".28"/>
+
+    <!-- Snowy pine hills & firs -->
+    <path d="M26 268q42-34 92-21 72-48 148-9 44-8 72 28v72H26Z" fill="#2d4f43"/>
+    <path d="M26 290q52-24 114-10 54-20 92-10 58 0 106 20v48H26Z" fill="#3f6052"/>
+    <g fill="#5f8070" opacity=".6">
+      <use href="#g1-fir" transform="translate(65 170) scale(.62 .95)"/>
+      <use href="#g1-fir" transform="translate(94 206) scale(.45 .72)"/>
+      <use href="#g1-fir" transform="translate(296 164) scale(.68 1.02)"/>
+      <use href="#g1-fir" transform="translate(264 210) scale(.42 .66)"/>
+    </g>
+    <g fill="#a4b698" opacity=".52">
+      <path d="m65 170 10 23-10-3-10 5Zm231-6 12 26-12-3-12 4Z"/>
+      <path d="M46 263q18-6 36 0m194 1q18-7 36-1" fill="none" stroke="#b6c6a8" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Twinkling inner stars -->
+    <g fill="#f1d49c" opacity=".82">
+      <use href="#g1-spark" transform="translate(76 118) scale(.56)"/>
+      <use href="#g1-spark" transform="translate(116 68) scale(.44)"/>
+      <use href="#g1-spark" transform="translate(284 102) scale(.64)"/>
+      <use href="#g1-spark" transform="translate(298 192) scale(.4)"/>
+      <use href="#g1-spark" transform="translate(62 204) scale(.38)"/>
+      <circle cx="88" cy="86" r="1.8"/><circle cx="256" cy="70" r="1.8"/>
+      <circle cx="305" cy="146" r="1.6"/><circle cx="54" cy="158" r="1.7"/>
+      <circle cx="105" cy="234" r="1.4"/><circle cx="272" cy="236" r="1.5"/>
+    </g>
+
+    <!-- Evergreen spy trench coat -->
+    <path d="M84 338q14-72 78-90h36q64 16 80 90Z" fill="#18362c" stroke="#14231c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M90 336q16-64 72-80l-8 82Z" fill="#2d4f42"/>
+    <path d="M202 256q50 14 70 80h-62Z" fill="#234338"/>
+
+    <!-- Crimson spy shirt peek -->
+    <path d="M150 245q30 14 60 0l-12 72-18 21-18-21Z" fill="#9f352d" stroke="#17291f" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M161 258l19 19 19-19-19 52Z" fill="#c74e41"/>
+
+    <!-- Neck -->
+    <path d="M158 228q22 10 44 0l6 28-28 22-28-22Z" fill="#7c422e" stroke="#1b2b22" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Dramatic upturned spy trench collar -->
+    <path d="M151 240l-28-14-14 28 24 14-12 14 57 46-22-56Zm58 0 28-14 14 28-24 14 12 14-57 46 22-56Z" fill="#25483b" stroke="#17291f" stroke-width="4.8" stroke-linejoin="round"/>
+    <path d="M126 234l22 12m86-12-22 12" fill="none" stroke="#e4b979" stroke-width="2" stroke-linecap="round" opacity=".82"/>
+    <circle cx="152" cy="300" r="3.6" fill="#e4b979" stroke="#1b2b22" stroke-width="1.6"/>
+    <circle cx="208" cy="300" r="3.6" fill="#e4b979" stroke="#1b2b22" stroke-width="1.6"/>
+
+    <!-- Pointed elf ears -->
+    <path d="M124 185c-18-4-34-12-41-31-2-6 1-10 8-8 17 4 26 7 36 16Zm112 0c18-4 34-12 41-31 2-6-1-10-8-8-17 4-26 7-36 16Z" fill="#9f5d40" stroke="#1b2b22" stroke-width="4.6" stroke-linejoin="round"/>
+    <path d="M96 159q13 4 22 13m146-13q-13 4-22 13" fill="none" stroke="#643324" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Face -->
+    <path d="M124 156q6-42 56-44 50 2 56 44 6 42-14 66-16 19-42 20-26-1-42-20-20-24-14-66Z" fill="url(#g1-skin)" stroke="#1b2b22" stroke-width="5"/>
+    <!-- Subtle cheek & jaw shading -->
+    <path d="M125 190q6 36 33 46 11 4 22 4 29-2 46-24-18 14-46 15-36 1-55-41Z" fill="#683424" opacity=".48"/>
+    <ellipse cx="144" cy="208" rx="9" ry="4" fill="#8b352c" opacity=".42"/>
+    <ellipse cx="216" cy="208" rx="9" ry="4" fill="#8b352c" opacity=".42"/>
+
+    <!-- Sharp high-top fade -->
+    <path d="M122 162l-3-22q-2-22 4-44 2-5 8-6l92-5q6 0 9 7l7 46-3 24-7-3-3-24q-42-8-88-2l-5 26Z" fill="#1d1b18" stroke="#17241d" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Tapered side fade shading -->
+    <path d="M122 146l8 2 2 18-8-2Zm116 0-8 2-2 18 8-2Z" fill="#3a2d24" opacity=".55"/>
+    <!-- Crisp coil texture lines on high-top -->
+    <g fill="none" stroke="#534236" stroke-width="2" stroke-linecap="round">
+      <path d="M132 104q7-4 13 0m13-2q7-4 13 0m14-1q7-4 12 0"/>
+      <path d="M130 116q7-3 12 1m15-2q6-3 12 1m14-2q6-3 11 1"/>
+    </g>
+
+    <!-- Crimson Santa hat tilted jauntily to the right -->
+    <g transform="translate(8 -2) rotate(17 195 112)">
+      <path d="M140 108q12-44 48-56 34-10 64 16 14 12 24 26-16-4-32 4-11 6-14 20l-6 12Z" fill="url(#g1-hat)" stroke="#2c1d18" stroke-width="4.8" stroke-linejoin="round"/>
+      <path d="M174 61q24-6 46 15-13 4-18 18-6-18-28-33Z" fill="#7d2722" opacity=".55"/>
+      <path d="M153 92q14-26 38-34" fill="none" stroke="#f08770" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+      <!-- Fur trim -->
+      <path d="M134 106c8-11 32-16 58-17 30-1 54 4 64 14 6 6 5 15-2 20-4 4-11 5-18 3-24-6-52-5-78 1-11 2-21 7-28-1-5-5-4-14 4-20Z" fill="#fff1cf" stroke="#2c231c" stroke-width="4.5"/>
+      <path d="M144 116q28-9 60-9m18 1q14 1 24 6" fill="none" stroke="#d5b68a" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Pom-pom -->
+      <path d="M273 84c7-5 15-4 19 2 7 1 12 8 10 15 4 6 1 14-4 17-2 7-10 10-16 8-7 3-14 0-17-6-7-2-10-9-8-15-4-8 3-17 10-17 2-2 4-3 6-4Z" fill="#fff0cc" stroke="#2c231c" stroke-width="4"/>
+      <path d="M272 103q-1 7 5 10m16-19q5 2 4 7" fill="none" stroke="#d6b78d" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Eyebrow peeking above aviator rim -->
+    <path d="M196 153q14-7 28-2" fill="none" stroke="#231914" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M135 156q13-4 24 0" fill="none" stroke="#231914" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- Gold-rimmed aviator shades -->
+    <path d="M124 170l-10-4m122 4 10-4" fill="none" stroke="#ddb175" stroke-width="4" stroke-linecap="round"/>
+    <path d="M126 169c12-6 33-7 45-3 5 2 4 12 2 18-3 12-11 18-23 18-14 0-24-7-28-19-3-7-3-11 4-14Zm62-2c12-6 33-6 45-1 5 2 5 7 3 13-3 14-12 23-26 24-13 1-21-6-24-15-3-7-5-18 2-21Z" fill="#111f1a" stroke="#e4b979" stroke-width="3.8"/>
+    <g clip-path="url(#g1-lens)" fill="#587a6a" opacity=".58">
+      <path d="m120 198 44-36 9 2-44 38Zm14 8 44-37 4 4-40 36Zm52-11 45-36 9 2-46 38Zm11 8 46-37 4 4-42 36Z"/>
+    </g>
+    <!-- Double aviator bridge -->
+    <path d="M168 165q12-3 24 0m-21 7q9-5 18 0" fill="none" stroke="#e4b979" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Sculpted nose -->
+    <path d="M179 187q-5 11-1 15 4 3 10 0" fill="none" stroke="#5b2d1f" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M174 200q-3 2-1 4m16-4q3 2 1 4" fill="none" stroke="#643324" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Sly grin -->
+    <path d="M159 218q21 11 42-6-6 17-22 18-12 0-20-12Z" fill="#52261e"/>
+    <path d="M162 219q18 7 36-4-3 8-18 9-11 0-18-5Z" fill="#faebd0"/>
+    <path d="M202 210q3 2 2 6" fill="none" stroke="#5b2d1f" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Raised spy sleeve & hand holding gold star badge -->
+    <path d="M214 294q24-16 46 8l12 36h-62Z" fill="#284c3e" stroke="#15261e" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Gold star badge -->
+    <g transform="translate(238 265) rotate(-8)">
+      <circle cx="0" cy="0" r="22" fill="#17382c" stroke="url(#g1-gold)" stroke-width="4"/>
+      <circle cx="0" cy="0" r="16.5" fill="none" stroke="#f5d89a" stroke-width="1.2" stroke-dasharray="2 3"/>
+      <polygon points="0,-13 3.6,-4.2 13,-3.6 5.8,2.6 8,12 0,7 -8,12 -5.8,2.6 -13,-3.6 -3.6,-4.2" fill="url(#g1-gold)" stroke="#6c471e" stroke-width="1.2" stroke-linejoin="round"/>
+      <use href="#g1-spark" transform="translate(15 -14) scale(.42)" fill="#fff2cc"/>
+    </g>
+    <!-- Hand cradling badge -->
+    <path d="M216 286q-5-13 5-15 6-1 8 8 6-6 12-2 5 4 0 11 7-2 9 4 2 8-8 14-14 7-26-1-7-5-5-19Z" fill="url(#g1-skin)" stroke="#3d241a" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M229 282l-4 12m14-8-5 11" fill="none" stroke="#643324" stroke-width="1.8" stroke-linecap="round"/>
+
+    <rect x="26" y="26" width="308" height="308" fill="url(#g1-grain)" opacity=".3"/>
+  </g>
+
+  <!-- Antique gold medallion border -->
+  <circle cx="180" cy="180" r="152" fill="none" stroke="#e4b979" stroke-width="2.8"/>
+  <circle cx="180" cy="180" r="147" fill="none" stroke="#d4a969" stroke-width="1" opacity=".42"/>
+
+  <!-- Outer corner sparkles -->
+  <g fill="#e6ba76">
+    <use href="#g1-spark" transform="translate(318 66) scale(.92)"/>
+    <use href="#g1-spark" transform="translate(42 74) scale(.62)"/>
+    <use href="#g1-spark" transform="translate(324 276) scale(.56)"/>
+    <use href="#g1-spark" transform="translate(38 286) scale(.5)"/>
+    <circle cx="298" cy="46" r="2.2"/><circle cx="60" cy="50" r="1.9"/>
+    <circle cx="332" cy="256" r="2"/><circle cx="28" cy="264" r="1.8"/>
+  </g>
+</svg>

@@ -4,6 +4,16 @@ const MAX_STATE_BYTES = 1_800_000;
 const ENCODER = new TextEncoder();
 const SESSION_AGES = { player: 36 * 60 * 60, staff: 12 * 60 * 60, screen: 24 * 60 * 60 };
 const COOKIE_NAMES = { player: 'santa_player', staff: 'santa_staff', screen: 'santa_screen' };
+const AVATARS = ['elf-1', 'elf-2', 'elf-3', 'elf-4', 'elf-5', 'elf-6', 'elf-7', 'elf-8'];
+const CAUGHT_QUIPS = [
+  'Sucks to suck — better luck next year!', 'Caught in 4K! Better luck next year.',
+  'Cover completely blown! Sucks to suck — better luck next year.', 'Santa saw that one coming. Better luck next year!',
+  'Busted! Better luck next Christmas.',
+];
+const OUT_OF_LIVES_QUIPS = [
+  'Two strikes, you’re out — better luck next year!', 'Too many wild guesses! Sucks to suck — better luck next year.',
+  'Out of lives! Better luck next Christmas.',
+];
 const DEMO_PIN = '2468';
 const DEMO_PLAYERS = ['Jordan', 'Taylor', 'Alex', 'Maya', 'Chris'];
 const DEMO_MISSIONS = [
@@ -53,11 +63,87 @@ async function pinHash(pin, pepper, salt = hex(crypto.getRandomValues(new Uint8A
   return { salt, hash: hex(new Uint8Array(bits)) };
 }
 
+function newTimer(settings) {
+  const durationSec = settings?.durationSec ?? 1800;
+  return { enabled: settings?.enabled ?? true, durationSec, remainingMs: durationSec * 1000, running: false, endsAt: null, manuallyPaused: false };
+}
+function ensureTimer(round) {
+  return round.timer ??= newTimer();
+}
+function remainingTime(timer, now) {
+  return Math.max(0, timer.running && timer.endsAt !== null ? timer.endsAt - now : timer.remainingMs);
+}
+function freezeTimer(timer, now) {
+  timer.remainingMs = remainingTime(timer, now);
+  timer.running = false;
+  timer.endsAt = null;
+}
+function startTimer(timer, now) {
+  timer.running = true;
+  timer.endsAt = now + timer.remainingMs;
+  timer.manuallyPaused = false;
+}
+function timerView(round, now) {
+  const timer = ensureTimer(round);
+  const remainingMs = remainingTime(timer, now);
+  return {
+    enabled: Boolean(timer.enabled), durationSec: timer.durationSec, running: Boolean(timer.running), remainingMs,
+    endsAt: timer.running && timer.endsAt !== null ? date(timer.endsAt) : null, expired: Boolean(timer.enabled && !remainingMs),
+  };
+}
+function controlTimer(round, input, now) {
+  const timer = ensureTimer(round);
+  switch (input.op) {
+    case 'configure':
+      timer.enabled = boolean(input.enabled, 'timer availability');
+      if (input.durationSec !== undefined) timer.durationSec = int(input.durationSec, 'timer seconds', 60, 14400);
+      if (!timer.enabled && timer.running) freezeTimer(timer, now);
+      if (round.phase === 'lobby') {
+        timer.remainingMs = timer.durationSec * 1000;
+        if (timer.running) startTimer(timer, now);
+      }
+      if (timer.enabled && round.phase === 'live' && !timer.running) {
+        if (timer.remainingMs <= 0) timer.remainingMs = timer.durationSec * 1000;
+        startTimer(timer, now);
+      }
+      break;
+    case 'adjust': {
+      const delta = int(input.deltaSec, 'adjustment seconds', -7200, 7200);
+      if (!delta) fail(400, 'Choose a nonzero adjustment.');
+      timer.remainingMs = Math.min(14400000, Math.max(0, remainingTime(timer, now) + delta * 1000));
+      if (timer.running) {
+        timer.endsAt = now + timer.remainingMs;
+        if (!timer.remainingMs) freezeTimer(timer, now);
+      }
+      break;
+    }
+    case 'pause':
+      if (timer.running) {
+        freezeTimer(timer, now);
+        timer.manuallyPaused = true;
+      }
+      break;
+    case 'resume':
+      if (!timer.enabled || round.phase === 'ended') fail(409, 'The timer cannot resume.');
+      if (remainingTime(timer, now) <= 0) fail(409, 'Add time or reset the timer before resuming.');
+      if (!timer.running) startTimer(timer, now);
+      break;
+    case 'reset':
+      timer.remainingMs = timer.durationSec * 1000;
+      if (timer.running) timer.endsAt = now + timer.remainingMs;
+      break;
+    default:
+      fail(400, 'Choose a timer operation.');
+  }
+  return { detail: input.op };
+}
+
 function newRound(settings, now) {
   return {
     id: id(), phase: 'lobby', createdAt: date(now), startedAt: null, endedAt: null,
     lateJoin: settings?.lateJoin ?? true, delay: settings?.delay ?? 5, duration: settings?.duration ?? 8,
     uniqueMissions: settings?.uniqueMissions ?? false,
+    timer: newTimer(settings?.timer), pauseOnCatch: settings?.pauseOnCatch ?? true, pausedByAlert: false, finale: null,
     states: {}, reports: [], events: [], results: null, finaleEnabled: false,
   };
 }
@@ -261,10 +347,21 @@ function emptyPlayerState() {
   return { lives: 2, progress: 0, mission: null, completedAt: null, eliminatedAt: null, progressRequests: [] };
 }
 
+function playerAvatar(player) { return player?.avatar || 'elf-1'; }
+function pickAvatar(state) {
+  const counts = new Map(AVATARS.map(avatar => [avatar, 0]));
+  for (const player of activePlayers(state)) {
+    const avatar = playerAvatar(player);
+    if (counts.has(avatar)) counts.set(avatar, counts.get(avatar) + 1);
+  }
+  const minimum = Math.min(...counts.values());
+  const choices = AVATARS.filter(avatar => counts.get(avatar) === minimum);
+  return choices[randomIndex(choices.length)];
+}
 function addPlayer(state, name, credential, now) {
   if (activePlayers(state).length >= ABSOLUTE_MAX_PLAYERS) fail(409, 'This round has reached its player limit.');
   if (hasName(state, name)) fail(409, 'That name is already registered. Try a nickname or add an initial.');
-  const player = { id: id(), name, normalizedName: normalized(name), credential, createdAt: date(now), lastActive: date(now), tutorialDone: false };
+  const player = { id: id(), name, avatar: pickAvatar(state), normalizedName: normalized(name), credential, createdAt: date(now), lastActive: date(now), tutorialDone: false };
   state.players[player.id] = player;
   state.round.states[player.id] = emptyPlayerState();
   return player;
@@ -364,8 +461,9 @@ function queueEvent(state, type, payload, now, { delay = 0, duration = state.rou
 function eventView(event, now, details = true) {
   const schedule = { id: event.id, type: event.type, createdAt: date(event.createdAt), startAt: date(event.startAt), endAt: date(event.endAt), status: eventStatus(event, now) };
   if (!details) return schedule;
-  return { ...schedule, title: event.title ?? null, message: event.message ?? null, name: event.name ?? null, mission: event.mission ?? null };
+  return { ...schedule, avatar: event.avatar ?? null, quip: event.quip ?? null, title: event.title ?? null, message: event.message ?? null, name: event.name ?? null, mission: event.mission ?? null };
 }
+function isAlert(event) { return event.type === 'compromised' || event.type === 'eliminated'; }
 function setLives(state, player, entry, lives, now, revealMission = false, reason = '') {
   const wasAlive = entry.lives > 0;
   entry.lives = lives;
@@ -377,10 +475,12 @@ function setLives(state, player, entry, lives, now, revealMission = false, reaso
   entry.eliminatedAt = date(now);
   cancelReports(state, player.id, 'An involved agent is no longer active.', now);
   if (!['live', 'paused'].includes(state.round.phase)) return;
+  const quips = revealMission ? CAUGHT_QUIPS : OUT_OF_LIVES_QUIPS;
+  const quip = quips[state.round.events.filter(isAlert).length % quips.length];
   queueEvent(state, revealMission ? 'compromised' : 'eliminated', {
-    title: revealMission ? 'Mission compromised' : 'Agent eliminated',
-    name: player.name,
-    message: reason || null,
+    title: revealMission ? 'Mission alert' : 'Agent eliminated',
+    name: player.name, avatar: playerAvatar(player), quip,
+    message: reason || quip,
     mission: revealMission ? entry.mission?.description ?? null : null,
   }, now, { delay: state.round.delay });
 }
@@ -388,20 +488,42 @@ function setLives(state, player, entry, lives, now, revealMission = false, reaso
 function finalResults(state, now) {
   const participants = activePlayers(state).map(player => {
     const entry = playerRound(state, player.id);
+    const reports = state.round.reports.filter(report => report.reporterId === player.id);
+    const elapsedMs = entry.completedAt && state.round.startedAt
+      ? Math.max(0, Date.parse(entry.completedAt) - Date.parse(state.round.startedAt)) : null;
     return {
+      avatar: playerAvatar(player), elapsedMs, missionTitle: entry.mission?.title ?? null,
+      approvedReports: reports.filter(report => report.status === 'approved').length,
+      rejectedReports: reports.filter(report => report.status === 'rejected').length,
       id: player.id, name: player.name, status: lifeStatus(entry), lives: entry.lives, completed: completed(entry),
       mission: entry.mission?.description ?? null, progress: entry.progress, target: entry.mission?.target ?? null,
       completedAt: entry.completedAt,
     };
   });
   const winners = participants.filter(player => player.status === 'alive' && player.completed)
-    .map(({ id: playerId, name, mission }) => ({ id: playerId, name, mission }))
+    .map(({ id, name, avatar, mission, missionTitle, target, completedAt, elapsedMs }) =>
+      ({ id, name, avatar, mission, missionTitle, target, completedAt, elapsedMs }))
     .sort((a, b) => a.name.localeCompare(b.name));
+  const fastest = participants.filter(p => p.completed && p.completedAt).sort((a, b) =>
+    Date.parse(a.completedAt) - Date.parse(b.completedAt) ||
+    Number(b.status === 'alive') - Number(a.status === 'alive') || a.name.localeCompare(b.name))[0];
+  let fastestCompletion = null;
+  if (fastest) {
+    const { id, name, avatar, mission, missionTitle, completedAt, elapsedMs, status } = fastest;
+    fastestCompletion = { id, name, avatar, mission, missionTitle, completedAt, elapsedMs, status };
+  }
+  const count = Math.max(0, ...participants.map(player => player.approvedReports));
+  const bestDetective = count ? {
+    count, winners: participants.filter(p => p.approvedReports === count)
+      .sort((a, b) => a.rejectedReports - b.rejectedReports || a.name.localeCompare(b.name))
+      .map(({ id, name, avatar, approvedReports, rejectedReports, status }) =>
+        ({ id, name, avatar, approved: approvedReports, rejected: rejectedReports, status })),
+  } : null;
   return {
-    roundId: state.round.id, endedAt: date(now), players: participants.length,
+    roundId: state.round.id, endedAt: state.round.endedAt ?? date(now), players: participants.length,
     survivors: participants.filter(player => player.status === 'alive').length,
     completed: participants.filter(player => player.completed).length,
-    winners, participants,
+    winners, awards: { fastestCompletion, bestDetective }, participants,
   };
 }
 function publicResults(results) {
@@ -410,12 +532,19 @@ function publicResults(results) {
   return projection;
 }
 
-function staffRound({ id: roundId, phase, lateJoin, uniqueMissions = false, delay, duration, createdAt, startedAt, endedAt }) {
-  return { id: roundId, phase, lateJoin, uniqueMissions, delay, duration, createdAt, startedAt, endedAt };
+function sharedRound(round, now) {
+  return {
+    id: round.id, phase: round.phase, timer: timerView(round, now),
+    pauseOnCatch: Boolean(round.pauseOnCatch), pausedByAlert: Boolean(round.pausedByAlert),
+  };
+}
+function staffRound(round, now) {
+  const { lateJoin, uniqueMissions = false, delay, duration, createdAt, startedAt, endedAt } = round;
+  return { ...sharedRound(round, now), lateJoin, uniqueMissions, delay, duration, createdAt, startedAt, endedAt };
 }
 function playerView(player, playerState) {
   return {
-    id: player.id, name: player.name, lives: playerState.lives, status: lifeStatus(playerState),
+    id: player.id, name: player.name, avatar: playerAvatar(player), lives: playerState.lives, status: lifeStatus(playerState),
     progress: playerState.progress, mission: playerState.mission, tutorialDone: player.tutorialDone,
     createdAt: player.createdAt, lastActive: player.lastActive,
     completedAt: playerState.completedAt, eliminatedAt: playerState.eliminatedAt,
@@ -440,7 +569,7 @@ function staffReport(report) {
 
 function staffView(state, revision, env, now) {
   return {
-    round: staffRound(state.round), revision, demoAllowed: env.ALLOW_DEMO === 'true', serverTime: date(now),
+    round: staffRound(state.round, now), finale: state.round.finale ?? null, revision, demoAllowed: env.ALLOW_DEMO === 'true', serverTime: date(now),
     players: activePlayers(state).map(player => playerView(player, playerRound(state, player.id))),
     missions: Object.values(state.missions).map(mission => ({
       ...mission, assigned: activePlayers(state).filter(player => catalogId(state.round.states[player.id]?.mission) === mission.id).length,
@@ -457,10 +586,13 @@ function screenView(state, revision, now) {
   const { round } = state;
   const pending = round.events.find(event => !event.cancelledAt && event.endAt > now);
   const event = pending ? eventView(pending, now, pending.startAt <= now) : null;
-  const finale = round.finaleEnabled && round.events.findLast(entry => entry.type === 'winners' && !entry.cancelledAt);
+  const blockingAlert = round.events.some(entry => isAlert(entry) && !entry.cancelledAt && entry.endAt > now);
+  const finale = round.phase === 'ended' && round.finaleEnabled && round.results && !blockingAlert && round.finale;
+  const { players, survivors, completed } = round.results ?? {};
   return {
-    round: { id: round.id, phase: round.phase }, event,
-    results: finale && finale.startAt <= now ? publicResults(round.results) : null,
+    round: sharedRound(round, now), event,
+    finale: finale ? { ...finale, roundSummary: { players, survivors, completed } } : null,
+    results: finale && finale.stage !== 'ended' ? publicResults(round.results) : null,
     serverTime: date(now), revision,
   };
 }
@@ -469,11 +601,14 @@ function playerSnapshot(state, playerKey, revision, now) {
   const { round } = state;
   const current = session(state, playerKey, 'player', now, false);
   const player = current && state.players[current.playerId];
+  const alert = round.events.find(event => isAlert(event) && eventStatus(event, now) === 'showing');
+  const revealed = Boolean(round.phase === 'ended' && round.finale && round.finale.stage !== 'ended');
   return {
-    round: { id: round.id, phase: round.phase, lateJoin: round.lateJoin }, revision,
+    round: { ...sharedRound(round, now), lateJoin: round.lateJoin, finaleStage: round.finale?.stage ?? null }, revision,
+    alert: alert ? { id: alert.id, type: alert.type, endAt: date(alert.endAt) } : null, revealed,
     me: player ? playerView(player, playerRound(state, player.id)) : null,
     reports: player ? round.reports.filter(report => report.reporterId === player.id).map(ownReport).reverse() : [],
-    winner: Boolean(player && round.results?.winners.some(winner => winner.id === player.id)),
+    winner: Boolean(revealed && player && round.results?.winners.some(winner => winner.id === player.id)),
   };
 }
 
@@ -666,9 +801,11 @@ function editPlayer(state, input, now, credential) {
     revokePlayerSessions(state, player.id);
     fields.push('PIN reset');
   }
-  if (input.progress !== undefined) {
+  if (input.progress !== undefined || input.complete !== undefined) {
     if (!entry.mission) fail(409, 'Assign a mission before setting progress.');
-    const progress = int(input.progress, 'mission progress', 0, entry.mission.target);
+    let progress = entry.progress;
+    if (input.progress !== undefined) progress = int(input.progress, 'mission progress', 0, entry.mission.target);
+    if (input.complete !== undefined) progress = boolean(input.complete, 'completion') ? entry.mission.target : 0;
     if (progress !== entry.progress) {
       fields.push(`progress ${entry.progress} → ${progress}`);
       setProgress(entry, progress, now);
@@ -681,6 +818,7 @@ function editPlayer(state, input, now, credential) {
       setLives(state, player, entry, lives, now);
     }
   }
+  if (fields.length) recomputeEndedResults(state, now);
   return fields.length ? `${player.name} · ${fields.join(', ')}` : null;
 }
 
@@ -703,6 +841,11 @@ function reviewReport(state, input, now, reviewer) {
   Object.assign(report, { status: decision, reviewedAt: date(now), reviewedBy: reviewer });
   if (decision === 'approved') {
     setLives(state, target, targetState, 0, now, true);
+    const shouldPause = input.pauseGame === undefined ? Boolean(state.round.pauseOnCatch) : boolean(input.pauseGame, 'pause on catch');
+    if (shouldPause && state.round.phase === 'live') {
+      advancePhase(state, 'paused', now);
+      state.round.pausedByAlert = true;
+    }
   } else {
     setLives(state, reporter, reporterState, reporterState.lives - 1, now, false, 'This agent lost their last life.');
   }
@@ -725,6 +868,18 @@ function advancePhase(state, next, now) {
     assignUnassigned(state);
     round.startedAt = date(now);
   }
+  const timer = ensureTimer(round);
+  if (next === 'live') {
+    round.pausedByAlert = false;
+    if (timer.enabled && prior === 'lobby') {
+      timer.remainingMs = timer.durationSec * 1000;
+      startTimer(timer, now);
+    } else if (timer.enabled && !timer.manuallyPaused && !timer.running && timer.remainingMs > 0) {
+      startTimer(timer, now);
+    }
+  } else {
+    freezeTimer(timer, now);
+  }
   round.phase = next;
   if (next === 'ended') {
     round.endedAt = date(now);
@@ -733,9 +888,70 @@ function advancePhase(state, next, now) {
     }
     round.results = finalResults(state, now);
     round.finaleEnabled = true;
-    queueEvent(state, 'winners', { title: 'Mission accomplished' }, now, { duration: Math.max(12, round.duration) });
+    round.pausedByAlert = false;
+    round.finale = newFinale();
+    queueEvent(state, 'game_over', { title: 'Game over', message: 'Time to gather at the stage.' }, now, { duration: Math.max(8, round.duration) });
   }
   return `${prior} → ${next}`;
+}
+
+function newFinale() {
+  return { stage: 'ended', winnerIndex: 0, awardIndex: 0, verdicts: {}, revealToken: id() };
+}
+function recomputeEndedResults(state, now) {
+  const { round } = state;
+  if (round.phase !== 'ended') return;
+  round.results = finalResults(state, now);
+  if (round.finale) {
+    round.finale.winnerIndex = Math.max(0, Math.min(round.results.winners.length - 1, round.finale.winnerIndex));
+    for (const key of Object.keys(round.finale.verdicts)) {
+      if (!round.results.winners.some(winner => winner.id === key)) delete round.finale.verdicts[key];
+    }
+  }
+}
+function controlFinale(round, input) {
+  if (round.phase !== 'ended' || !round.results) fail(409, 'End the round before presenting results.');
+  const finale = round.finale ??= newFinale();
+  const winners = round.results.winners;
+  const lastIndex = Math.max(0, winners.length - 1);
+  switch (input.op) {
+    case 'verdict': {
+      const playerId = entityId(input.playerId);
+      if (!winners.some(winner => winner.id === playerId)) fail(400, 'Choose a winner.');
+      if (![null, 'verified', 'disputed'].includes(input.verdict)) fail(400, 'Choose a stage verdict.');
+      finale.verdicts[playerId] = input.verdict;
+      return { detail: 'Updated stage verdict' };
+    }
+    case 'ended':
+    case 'summary':
+      finale.stage = input.op;
+      break;
+    case 'startWinners':
+    case 'winner': {
+      const index = input.index ?? 0;
+      if (!Number.isSafeInteger(index)) fail(400, 'Choose a winner index.');
+      finale.winnerIndex = Math.max(0, Math.min(lastIndex, index));
+      finale.stage = 'winner';
+      break;
+    }
+    case 'nextWinner':
+      finale.winnerIndex = finale.stage === 'winner' ? Math.min(lastIndex, finale.winnerIndex + 1) : 0;
+      finale.stage = 'winner';
+      break;
+    case 'prevWinner':
+      finale.winnerIndex = Math.max(0, finale.winnerIndex - 1);
+      finale.stage = 'winner';
+      break;
+    case 'awards':
+      finale.stage = 'awards';
+      finale.awardIndex = [1, 'all'].includes(input.index) ? input.index : 0;
+      break;
+    default:
+      fail(400, 'Choose a finale operation.');
+  }
+  finale.revealToken = id();
+  round.finaleEnabled = true;
+  return { detail: input.op };
 }
 
 function resetRound(state, input, now) {
@@ -827,6 +1043,7 @@ function applyStaffAction(state, input, now, env, prepared, reviewer) {
       revokePlayerSessions(state, player.id);
       delete state.players[player.id];
       delete round.states[player.id];
+      recomputeEndedResults(state, now);
       return { detail: player.name };
     }
     case 'assignAll': {
@@ -845,10 +1062,15 @@ function applyStaffAction(state, input, now, env, prepared, reviewer) {
     }
     case 'reset':
       return { detail: resetRound(state, input, now) };
+    case 'timer':
+      return controlTimer(round, input, now);
+    case 'finale':
+      return controlFinale(round, input);
     case 'settings': {
       const lateJoin = boolean(input.lateJoin, 'late registration');
       const delay = int(input.delay, 'the reveal delay in seconds', 0, 60);
       const duration = int(input.duration, 'the display duration in seconds', 2, 60);
+      if (input.pauseOnCatch !== undefined) round.pauseOnCatch = boolean(input.pauseOnCatch, 'pause on catch');
       Object.assign(round, { lateJoin, delay, duration });
       return { detail: `Late registration ${lateJoin ? 'open' : 'closed'} · ${delay}s delay · ${duration}s display` };
     }
@@ -875,15 +1097,14 @@ function applyStaffAction(state, input, now, env, prepared, reviewer) {
     case 'replay': {
       const previous = round.events.find(event => event.id === entityId(input.id));
       if (!previous) fail(404, 'That presentation event is no longer available.');
-      const { type, title, message, name, mission, startAt, endAt } = previous;
-      const event = queueEvent(state, type, { title, message, name, mission }, now, { duration: (endAt - startAt) / 1000 });
+      const { type, title, message, name, avatar, quip, mission, startAt, endAt } = previous;
+      const event = queueEvent(state, type, { title, message, name, avatar, quip, mission }, now, { duration: (endAt - startAt) / 1000 });
       if (type === 'winners') round.finaleEnabled = true;
       return { detail: title ?? type, eventId: event.id };
     }
     case 'revealWinners': {
-      if (!round.results) fail(409, 'End the round to save the winners first.');
-      round.finaleEnabled = true;
-      const event = queueEvent(state, 'winners', { title: 'Mission accomplished' }, now, { duration: Math.max(12, round.duration) });
+      controlFinale(round, { op: 'startWinners' });
+      const event = queueEvent(state, 'winners', { title: 'Winner spotlight' }, now, { duration: Math.max(12, round.duration) });
       return { detail: `${round.results.winners.length} winners`, eventId: event.id };
     }
     case 'seed': {

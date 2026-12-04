@@ -448,3 +448,28 @@ body.player-page {
   .player-page *, .player-page *::before, .player-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .player-workshop::after, .player-dash::after { animation: none; }
 }
+
+.player-agent-avatar, .player-account-avatar {
+  display: block; aspect-ratio: 1; object-fit: contain; border: 2px solid #eaca84; border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #607e59, #183c30);
+  box-shadow: 0 0 0 3px #d8ad6240, 0 .3rem .8rem #091e1a55;
+}
+.player-timer {
+  margin-left: auto; border: 1px solid #d4ac65; border-radius: 2rem; padding: .35rem .65rem;
+  color: #ffe2a1; background: #18392e; font: 700 .92rem/1.2 var(--mono); font-variant-numeric: tabular-nums;
+}
+.player-mission-alert {
+  margin-bottom: 1rem; padding: 1rem; border: 1px solid #e6bc70; border-radius: .75rem;
+  color: #fff2ce; background: linear-gradient(115deg, #702327, #a43739); font-weight: 800;
+  animation: mission-alert-glow 2s ease-in-out infinite alternate;
+}
+@keyframes mission-alert-glow { to { box-shadow: 0 0 1rem #f6b44f66, inset 0 0 .8rem #ffe3b122; } }
+.player-mission-card[data-accomplished] { border-color: #d5ad62; box-shadow: 0 .6rem 2rem #071e18aa; }
+[data-accomplished]::before { border-color: #edce82; animation: player-twinkle 3s ease-in-out infinite; }
+.player-complete { border: 1px solid #ebc983; color: #ffefbc; background: #24533f; }
+.player-complete::after { content: '✦'; color: #ffe19b; animation: player-twinkle 2s ease-in-out infinite; }
+.player-btn { min-height: 44px; touch-action: manipulation; }
+@media (max-width: 25rem) {
+  .player-header-inner:has(.player-timer) { gap: .35rem; }
+  .player-header-inner:has(.player-timer) .player-header-rules .player-icon { display: none; }
+}

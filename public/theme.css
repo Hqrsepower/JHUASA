@@ -14,7 +14,7 @@
   --muted: #54665b;
   --line: #ded7c4;
   --radius: 18px;
-  --shadow: 0 14px 34px #142a211c;
+  --shadow: 0 2px 5px #392d1912, 0 14px 34px #142a2126;
   --display: Georgia, "Palatino Linotype", Palatino, serif;
   --body: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
   --holiday-pattern: url("/art/evergreen-pattern.svg");
@@ -28,7 +28,7 @@ html { min-height: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--forest);
+  background: radial-gradient(ellipse at 15% 0%, #254938, transparent 55%), var(--forest);
   color: var(--cream);
   font: 500 1rem/1.5 var(--body);
   text-rendering: optimizeLegibility;
@@ -46,7 +46,7 @@ h1, h2, h3, p { margin-block-start: 0; }
 h1, h2, h3 { line-height: 1.12; }
 h1, h2 { font-family: var(--display); }
 a { color: inherit; text-underline-offset: .22em; }
-:focus-visible { outline: 3px solid #bd812e; outline-offset: 4px; }
+:focus-visible { outline: 3px solid #ad782b; outline-offset: 4px; }
 ::selection { background: var(--gold); color: var(--forest-deep); }
 
 .button {
@@ -74,7 +74,7 @@ a { color: inherit; text-underline-offset: .22em; }
   border-color: #7e281f77;
   background: var(--red);
   color: #fff8e8;
-  box-shadow: inset 0 1px #f4805e5e, 0 3px 0 #41181138;
+  box-shadow: inset 0 1px #f4805e5e, 0 2px 0 #41181145, 0 4px 10px #63281b26;
 }
 .button.primary:hover:not(:disabled), .button.danger:hover:not(:disabled) {
   background: var(--red-dark);

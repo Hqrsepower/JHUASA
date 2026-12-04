@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="g8-title">
+  <title id="g8-title">Curly Crown Champion — Black Christmas spy-elf with bouncy curls, ruby elf beret, cat-eye shades, velvet capelet, and wrapped present</title>
+  <defs>
+    <radialGradient id="g8-bg" cx=".48" cy=".42" r=".66">
+      <stop stop-color="#35584a"/>
+      <stop offset=".62" stop-color="#1d3e33"/>
+      <stop offset="1" stop-color="#0e261e"/>
+    </radialGradient>
+    <linearGradient id="g8-skin" x1=".1" y1="0" x2=".92" y2="1">
+      <stop stop-color="#9e5e40"/>
+      <stop offset="1" stop-color="#663423"/>
+    </linearGradient>
+    <linearGradient id="g8-beret" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#cb3f45"/>
+      <stop offset="1" stop-color="#802028"/>
+    </linearGradient>
+    <linearGradient id="g8-velvet" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#24624c"/>
+      <stop offset="1" stop-color="#113529"/>
+    </linearGradient>
+    <linearGradient id="g8-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f9dfa4"/>
+      <stop offset=".5" stop-color="#e4b979"/>
+      <stop offset="1" stop-color="#b47f3f"/>
+    </linearGradient>
+    <pattern id="g8-grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r=".75" fill="#fff3d9" opacity=".16"/>
+      <circle cx="13" cy="12" r=".55" fill="#fff3d9" opacity=".24"/>
+      <circle cx="7" cy="17" r=".6" fill="#13201a" opacity=".32"/>
+      <circle cx="18" cy="5" r=".5" fill="#13201a" opacity=".36"/>
+    </pattern>
+    <path id="g8-spark" d="M0-14C1.6-3.8 3.8-1.6 14 0 3.8 1.6 1.6 3.8 0 14-1.6 3.8-3.8 1.6-14 0-3.8-1.6-1.6-3.8 0-14Z"/>
+    <path id="g8-fir" d="M0 0 15 28H8l19 27H17l21 26H-38l21-26H-27l19-27h-7Z"/>
+    <clipPath id="g8-clip"><circle cx="180" cy="180" r="152"/></clipPath>
+  </defs>
+
+  <ellipse cx="180" cy="336" rx="102" ry="8" fill="#081c15" opacity=".4"/>
+
+  <g clip-path="url(#g8-clip)">
+    <!-- Evergreen sky & grain -->
+    <rect x="26" y="26" width="308" height="308" fill="url(#g8-bg)"/>
+    <rect x="26" y="26" width="308" height="308" fill="url(#g8-grain)"/>
+
+    <!-- Inner decorative rings -->
+    <circle cx="180" cy="180" r="142" fill="none" stroke="#e4b979" stroke-width="1" opacity=".32"/>
+    <circle cx="180" cy="180" r="136" fill="none" stroke="#e4b979" stroke-width="1" stroke-dasharray="2 6" opacity=".28"/>
+
+    <!-- Snowy pine hills & firs -->
+    <path d="M26 268q46-32 98-20 70-44 144-8 42-8 70 28v70H26Z" fill="#2c4e42"/>
+    <path d="M26 292q52-22 114-10 54-18 92-8 56 0 106 18v46H26Z" fill="#3f6153"/>
+    <g fill="#608171" opacity=".58">
+      <use href="#g8-fir" transform="translate(64 174) scale(.58 .9)"/>
+      <use href="#g8-fir" transform="translate(296 168) scale(.64 .96)"/>
+      <use href="#g8-fir" transform="translate(268 214) scale(.42 .64)"/>
+    </g>
+    <g fill="#a4b698" opacity=".5">
+      <path d="m64 174 9 21-9-3-9 4Zm232-6 11 24-11-3-11 4Z"/>
+    </g>
+
+    <!-- Inner stars -->
+    <g fill="#f1d49c" opacity=".84">
+      <use href="#g8-spark" transform="translate(74 110) scale(.58)"/>
+      <use href="#g8-spark" transform="translate(288 106) scale(.64)"/>
+      <use href="#g8-spark" transform="translate(124 62) scale(.44)"/>
+      <use href="#g8-spark" transform="translate(298 196) scale(.4)"/>
+      <use href="#g8-spark" transform="translate(60 212) scale(.42)"/>
+      <circle cx="92" cy="78" r="1.8"/><circle cx="272" cy="76" r="1.8"/>
+      <circle cx="306" cy="152" r="1.6"/><circle cx="52" cy="166" r="1.7"/>
+    </g>
+
+    <!-- Bouncy defined curly crown (back ringlet silhouette) -->
+    <path d="M104 134c-12-8-12-25 1-34-4-16 11-30 28-26 9-14 29-18 44-9 16-11 38-7 47 8 17-3 33 10 31 26 14 7 18 24 8 36 12 10 12 27 0 38 10 13 4 30-10 36 6 14-5 28-20 26-10 10-24 10-35 2-12 8-26 8-36-1-12 8-27 6-35-5-16 2-28-11-23-26-13-7-17-22-8-34-10-9-9-26 8-37Z" fill="#1e1a17" stroke="#141714" stroke-width="4.6" stroke-linejoin="round"/>
+    <!-- Defined bouncy ringlet curls -->
+    <g fill="none" stroke="#5e4635" stroke-width="2.3" stroke-linecap="round">
+      <path d="M106 132c-4-9 6-15 12-9 5 5 0 13-6 11"/>
+      <path d="M102 164c-6-8 2-16 10-12 6 3 4 12-2 13"/>
+      <path d="M110 198c-5-8 4-15 11-10 5 4 2 12-4 12"/>
+      <path d="M254 134c4-9-6-15-12-9-5 5 0 13 6 11"/>
+      <path d="M258 168c6-8-2-16-10-12-6 3-4 12 2 13"/>
+      <path d="M250 202c5-8-4-15-11-10-5 4-2 12 4 12"/>
+    </g>
+
+    <!-- Regal velvet capelet with gold brocade -->
+    <path d="M84 338q16-74 78-90h36q62 16 78 90Z" fill="url(#g8-velvet)" stroke="#14231c" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Capelet drape & ornate gold brocade border -->
+    <path d="M100 274q40 24 80 18 40 6 80-18l10 32q-45 24-90 16-45 8-90-16Z" fill="#1c5441" stroke="#14231c" stroke-width="4.2" stroke-linejoin="round"/>
+    <path d="M98 298q42 20 82 14 40 6 82-14" fill="none" stroke="url(#g8-gold)" stroke-width="4.5" stroke-linecap="round"/>
+    <g fill="#f7dca0">
+      <circle cx="122" cy="296" r="2.4"/><circle cx="150" cy="304" r="2.4"/>
+      <circle cx="180" cy="306" r="2.8"/><circle cx="210" cy="304" r="2.4"/>
+      <circle cx="238" cy="296" r="2.4"/>
+    </g>
+
+    <!-- Warm cream silk collar & gold brooch -->
+    <path d="M161 224q19 9 38 0l5 28-24 14-24-14Z" fill="#703b28" stroke="#241914" stroke-width="4.2"/>
+    <path d="M148 246q32 16 64 0l-12 22-20 10-20-10Z" fill="#f9ebd0" stroke="#2c221a" stroke-width="3.8" stroke-linejoin="round"/>
+    <polygon points="180,256 188,266 180,276 172,266" fill="url(#g8-gold)" stroke="#4c3114" stroke-width="1.8"/>
+    <circle cx="180" cy="266" r="3.2" fill="#b93239"/>
+
+    <!-- Pointed elf ears with gold drop studs -->
+    <path d="M126 182c-18-4-34-13-39-30-2-6 1-9 7-7 16 4 25 8 34 17Zm108 0c18-4 34-13 39-30 2-6-1-9-7-7-16 4-25 8-34 17Z" fill="#92553a" stroke="#241914" stroke-width="4.4" stroke-linejoin="round"/>
+    <path d="M99 158q12 4 20 11m142-11q-12 4-20 11" fill="none" stroke="#592c1d" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M122 184l-3 10 3 5 3-5Zm116 0-3 10 3 5 3-5Z" fill="url(#g8-gold)" stroke="#5c3b15" stroke-width="1.3"/>
+
+    <!-- Face -->
+    <path d="M128 156q6-40 52-42 46 2 52 42 5 40-15 62-15 16-37 17-22-1-37-17-20-22-15-62Z" fill="url(#g8-skin)" stroke="#241914" stroke-width="4.8"/>
+    <path d="M130 189q8 30 31 40 19 6 38-2 17-7 28-23-16 14-42 15-34 2-55-30Z" fill="#592c1d" opacity=".4"/>
+    <ellipse cx="147" cy="196" rx="9" ry="4" fill="#c75547" opacity=".42"/>
+    <ellipse cx="213" cy="196" rx="9" ry="4" fill="#c75547" opacity=".42"/>
+
+    <!-- Bouncy forehead ringlets peeking beneath beret -->
+    <g fill="#1e1a17" stroke="#151412" stroke-width="2.4">
+      <circle cx="140" cy="134" r="10"/><circle cx="156" cy="128" r="11"/>
+      <circle cx="176" cy="126" r="10"/><circle cx="198" cy="128" r="11"/>
+      <circle cx="218" cy="136" r="10"/>
+    </g>
+    <g fill="none" stroke="#5e4635" stroke-width="1.8" stroke-linecap="round">
+      <path d="M138 132q4-4 7 0m10-6q5-4 8 1m36-4q5-3 7 2"/>
+    </g>
+
+    <!-- Slanted gold-accented ruby elf beret -->
+    <g transform="rotate(14 184 102)">
+      <path d="M114 110c-4-24 22-50 68-52 44-2 78 18 76 42-2 16-24 22-54 18-32-4-68 6-90-8Z" fill="url(#g8-beret)" stroke="#2c171a" stroke-width="4.6" stroke-linejoin="round"/>
+      <path d="M136 86q34-22 76-14" fill="none" stroke="#ee787d" stroke-width="2.6" stroke-linecap="round" opacity=".68"/>
+      <!-- Gold brocade beret band -->
+      <path d="M120 112q60-14 122 2l-4 12q-58-14-116-2Z" fill="url(#g8-gold)" stroke="#2c1d15" stroke-width="3.6" stroke-linejoin="round"/>
+      <!-- Gold star-laurel pin & tiny gold tassel -->
+      <use href="#g8-spark" transform="translate(216 98) scale(.62)" fill="#f8dfa2" stroke="#5c3b15" stroke-width="1.4"/>
+      <circle cx="182" cy="57" r="6" fill="url(#g8-gold)" stroke="#4c3114" stroke-width="2"/>
+    </g>
+
+    <!-- Sleek arched eyebrows & sparkling eyes peeking OVER pushed-down cat-eye shades -->
+    <path d="M141 153q12-7 23-2m32 0q11-5 23 2" fill="none" stroke="#1a120e" stroke-width="3" stroke-linecap="round"/>
+
+    <ellipse cx="154" cy="168" rx="9.5" ry="6.8" fill="#fff7ea" stroke="#1e1511" stroke-width="2.2"/>
+    <circle cx="155" cy="168" r="4.8" fill="#2b160e"/>
+    <circle cx="155" cy="168" r="2.2" fill="#120a07"/>
+    <circle cx="157" cy="166" r="1.8" fill="#ffffff"/>
+    <path d="M144 166q10-7 21-1m-21 1-4-3" fill="none" stroke="#1a120e" stroke-width="2.3" stroke-linecap="round"/>
+
+    <ellipse cx="206" cy="168" rx="9.5" ry="6.8" fill="#fff7ea" stroke="#1e1511" stroke-width="2.2"/>
+    <circle cx="205" cy="168" r="4.8" fill="#2b160e"/>
+    <circle cx="205" cy="168" r="2.2" fill="#120a07"/>
+    <circle cx="207" cy="166" r="1.8" fill="#ffffff"/>
+    <path d="M195 165q11-6 21 1m0 0 4-3" fill="none" stroke="#1a120e" stroke-width="2.3" stroke-linecap="round"/>
+
+    <!-- Sleek cat-eye holiday shades pushed slightly down the nose -->
+    <g transform="translate(0 13)">
+      <path d="M122 167c8-4 32-1 48 3 4 1 3 11 0 16-5 9-16 12-28 10-13-2-22-11-22-22 0-4 0-6 2-7Zm116 0c-8-4-32-1-48 3-4 1-3 11 0 16 5 9 16 12 28 10 13-2 22-11 22-22 0-4 0-6-2-7Z" fill="#241016" stroke="#b93239" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- Gold winged corners & bridge -->
+      <path d="M120 166l11 1m109-1-11 1m-59 4q10-4 20 0" fill="none" stroke="#f0c77c" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M132 175l12-4m54 4 12-4" fill="none" stroke="#e98c93" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    </g>
+
+    <!-- Nose -->
+    <path d="M179 186q-4 9-1 13 4 2 9 0" fill="none" stroke="#562a1b" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Warm champion smile -->
+    <path d="M161 211q19 12 38 0-6 17-19 17-13 0-19-17Z" fill="#5e2120" stroke="#361613" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M164 213q16 8 32 0-4 7-16 8-12-1-16-8Z" fill="#fff5e0"/>
+
+    <!-- Tiny wrapped holiday present held in foreground left -->
+    <g transform="translate(136 284) rotate(-8)">
+      <!-- Gift box -->
+      <rect x="-28" y="-20" width="56" height="46" rx="5" fill="#b93239" stroke="#281619" stroke-width="3.8"/>
+      <!-- Gift lid -->
+      <rect x="-31" y="-26" width="62" height="13" rx="3.5" fill="#d4454c" stroke="#281619" stroke-width="3.6"/>
+      <!-- Gold ribbon -->
+      <rect x="-6" y="-26" width="12" height="52" fill="url(#g8-gold)" stroke="#5c3b15" stroke-width="1.6"/>
+      <rect x="-28" y="-2" width="56" height="9" fill="url(#g8-gold)" stroke="#5c3b15" stroke-width="1.4"/>
+      <!-- Sculptural gold bow on top -->
+      <path d="M0-26c-14-14-24-4-16 2 5 4 12 1 16-2Zm0 0c14-14 24-4 16 2-5 4-12 1-16-2Z" fill="url(#g8-gold)" stroke="#4c3114" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="0" cy="-26" r="4" fill="#f9dfa4" stroke="#4c3114" stroke-width="1.8"/>
+      <use href="#g8-spark" transform="translate(24 -30) scale(.42)" fill="#fff2cc"/>
+    </g>
+    <!-- Hand cradling present -->
+    <path d="M104 294q4-13 14-11 6 1 2 9 8 1 7 8-2 7-13 6 5 3 2 8-7 5-18-1-8-5-4-17Z" fill="url(#g8-skin)" stroke="#3c2016" stroke-width="3.4" stroke-linejoin="round"/>
+
+    <rect x="26" y="26" width="308" height="308" fill="url(#g8-grain)" opacity=".3"/>
+  </g>
+
+  <!-- Antique gold medallion border -->
+  <circle cx="180" cy="180" r="152" fill="none" stroke="#e4b979" stroke-width="2.8"/>
+  <circle cx="180" cy="180" r="147" fill="none" stroke="#d4a969" stroke-width="1" opacity=".42"/>
+
+  <!-- Outer corner sparkles -->
+  <g fill="#e6ba76">
+    <use href="#g8-spark" transform="translate(318 66) scale(.92)"/>
+    <use href="#g8-spark" transform="translate(42 74) scale(.64)"/>
+    <use href="#g8-spark" transform="translate(324 278) scale(.56)"/>
+    <use href="#g8-spark" transform="translate(38 282) scale(.5)"/>
+    <circle cx="298" cy="46" r="2.2"/><circle cx="60" cy="52" r="1.9"/>
+    <circle cx="332" cy="258" r="1.9"/><circle cx="28" cy="262" r="1.8"/>
+  </g>
+</svg>

@@ -571,3 +571,28 @@ label.ops-field textarea { resize: vertical; }
 @media (max-width: 760px) {
   .ops-topbar { position: sticky; top: 0; z-index: 11; }
 }
+
+.ops-alert, .ops-clock-strip, .ops-timer-form { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.ops-alert, .ops-clock-strip {
+  padding: .9rem 1.15rem; border: 1px solid #d2ac6d; border-radius: .85rem;
+  background: linear-gradient(115deg, #294d3f, #15342a); color: #fff3d4;
+}
+.ops-alert { background: linear-gradient(115deg, #722d29, #492220); justify-content: space-between; }
+.ops-clock-strip svg { width: 1.2rem; }
+.ops-clock { padding: .35rem .7rem; border-radius: .5rem; background: #17382c; color: #ffdea0; font: 750 1.35rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.ops-clock-strip .ops-clock { margin-left: auto; }
+.ops-timer-form { align-items: end; margin-bottom: 1rem; }
+.ops-timer-form .field { max-width: 12rem; }
+.ops-timer-form .ops-form-error:empty { display: none; }
+.ops-avatar { display: inline-block; width: 2.4rem; height: 2.4rem; object-fit: contain; vertical-align: middle; margin-right: .55rem; border: 1px solid #cda35b; border-radius: 50%; background: #234c3d; }
+.ops-finale { border-top: 3px solid #bd914d; }
+.ops-finale .ops-actions { gap: .45rem; }
+.ops-finale h3, .ops-finale h4 { margin: 1rem 0 .5rem; }
+.ops-spotlight { margin-block: 1rem; padding: 1rem; background: #f3ebd8; border-radius: .75rem; color: #20382c; }
+.ops-spotlight .ops-player-line { margin-block: .7rem; }
+.ops-spotlight .ops-avatar { width: 3.4rem; height: 3.4rem; }
+.ops-spotlight h3 { margin: 0; }
+@media (max-width: 40rem) {
+  .ops-finale .button, .ops-timer-form .button, .ops-actions .button { min-height: 44px; }
+  .ops-clock { font-size: 1.1rem; }
+}

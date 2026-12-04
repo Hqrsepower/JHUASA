@@ -228,10 +228,97 @@ function waitingPanel(data) {
   </section>`
 }
 
+function avatar(player) {
+  return `<img class="ops-avatar" src="/art/${esc(player.avatar || 'elf-1')}.svg" alt="">`
+}
+
+let clockOffset = 0
+function formatDuration(ms) {
+  const seconds = Math.ceil(Math.max(0, ms) / 1000)
+  return [Math.floor(seconds / 60), seconds % 60].map(part => String(part).padStart(2, '0')).join(':')
+}
+
+function timerText(timer) {
+  if (!timer?.enabled) return 'Off'
+  const remaining = timer.running && timer.endsAt ? new Date(timer.endsAt).getTime() - Date.now() - clockOffset : timer.remainingMs
+  return formatDuration(remaining)
+}
+
+function timerPanel(round, compact = false) {
+  const timer = round.timer
+  if (!timer) return ''
+  const readout = `<strong class="ops-clock" data-clock>${timerText(timer)}</strong>`
+  if (compact) return `<div class="ops-clock-strip">${symbol('clock')} Game timer ${readout}</div>`
+  return `<section class="ops-panel">
+    ${panelHeader('Game timer', 'Timer starts automatically when the game starts, pauses with the game, and never auto-ends the game.', readout)}
+    <form data-form="timer" data-preserve class="ops-timer-form">
+      <label class="ops-toggle"><input type="checkbox" name="enabled" ${timer.enabled ? 'checked' : ''}> Enable timer</label>
+      <label class="field"><span>Duration (minutes)</span><input type="number" name="minutes" min="1" max="240" step="any" required value="${timer.durationSec / 60}"></label>
+      <button class="button primary" type="submit">Apply</button><p class="ops-form-error" role="alert"></p>
+    </form>
+    <div class="ops-actions">${[-5,-1,1,5].map(m => button(`${m > 0 ? '+' : ''}${m}m`, 'timer-adjust', { id: String(m * 60), disabled: !timer.enabled })).join('')}
+      ${button(timer.running ? 'Pause timer' : 'Resume timer', 'timer-op', { id: timer.running ? 'pause' : 'resume', disabled: !timer.enabled || round.phase === 'ended' || (!timer.running && timer.expired) })}
+      ${button('Reset timer', 'timer-op', { id: 'reset', disabled: !timer.enabled })}</div></section>`
+}
+
+function alertPause(round) {
+  if (round.phase !== 'paused' || !round.pausedByAlert) return ''
+  return `<section class="ops-alert"><strong>Mission Alert active — game is paused while the room watches the reveal.</strong>
+    ${button('Resume game', 'resume', { kind: 'primary' })}</section>`
+}
+
+const stages = [
+  ['ended', 'Game Over Slide'], ['startWinners', 'Winner Spotlight'], ['0', 'Award: Fastest Mission'],
+  ['1', 'Award: Best Detective'], ['all', 'Both Awards'], ['summary', 'Hall of Champions'],
+]
+
+function projectorCaption(data, stage) {
+  const showing = data.events.find(event => displayStatus(event) === 'showing')
+  if (showing) return eventLabel(showing)
+  if (data.events.some(event => ['compromised', 'eliminated'].includes(event.type) && displayStatus(event) === 'queued')) return 'Waiting for Mission Alert'
+  const latest = data.audit.find(entry => entry.roundId === data.round.id && ['screenIdle', 'finale', 'phase', 'revealWinners'].includes(entry.action))
+  return latest?.action === 'screenIdle' ? 'Idle' : stage
+}
+
+function finalePanel(data) {
+  if (data.round.phase !== 'ended' || !data.results) return ''
+  const { winners, awards } = data.results
+  const finale = data.finale || {}
+  const active = finale.stage === 'awards' ? String(finale.awardIndex) : finale.stage === 'winner' ? 'startWinners' : finale.stage || 'ended'
+  const index = Math.max(0, Math.min(finale.winnerIndex || 0, winners.length - 1))
+  const stageTitle = stages.find(([key]) => key === active)?.[1] || 'Game Over Slide'
+  const winner = winners[index]
+  const verdicts = finale.verdicts || {}
+  const fastest = awards?.fastestCompletion
+  const detective = awards?.bestDetective
+  return `<section class="ops-panel ops-finale">
+    <header class="ops-panel-head"><div><h2>Finale Stage Controller</h2><p>On projector · <span data-projector-stage="${esc(stageTitle)}">${esc(projectorCaption(data, stageTitle))}</span></p></div></header>
+    <div class="ops-actions">${stages.map(([key, title]) => button(title, 'stage', { id: key, kind: key === active ? 'primary' : 'secondary', disabled: key === 'startWinners' && !winner })).join('')}</div>
+    ${winner ? `<section class="ops-spotlight"><p class="ops-overline">Winner spotlight · ${index + 1} of ${winners.length}</p>
+      <div class="ops-player-line">${avatar(winner)}<div><h3>${esc(winner.name)}</h3><span>${esc(winner.missionTitle)}</span></div></div>
+      <div class="ops-actions">${button('Prev Winner', 'winner-step', { id: 'prevWinner', disabled: index === 0 })}
+        ${winners.map((item, i) => button(`${i + 1} ${({ verified: '✓', disputed: '✗' })[verdicts[item.id]] || ''}`, 'winner-jump', { id: String(i), kind: index === i ? 'primary' : 'secondary' })).join('')}
+        ${button('Next Winner', 'winner-step', { id: 'nextWinner', disabled: index === winners.length - 1 })}</div>
+      <h4>Live stage vote</h4><div class="ops-actions">${[['verified','Crowd Verified ✓'], ['disputed','Challenged ✗'], ['','Clear']].map(([value,title]) =>
+        `<button type="button" class="button ${value && verdicts[winner.id] === value ? 'primary' : 'secondary'}" data-action="vote" data-id="${esc(winner.id)}" data-verdict="${value}">${title}</button>`).join('')}</div></section>` : '<p>No winners this round.</p>'}
+    <h3>Awards preview</h3><dl class="ops-brief">
+      <div><dt>Fastest Mission Completion</dt><dd>${fastest ? esc(fastest.name) + ' · ' + formatDuration(fastest.elapsedMs) : 'No qualifying agent'}</dd></div>
+      <div><dt>Best Detective</dt><dd>${detective ? esc(detective.winners.map(item => item.name).join(', ')) + ' · ' + detective.count + ' approved' : 'No approved catches'}</dd></div></dl></section>`
+}
+
+function scoreboard(results) {
+  if (!results?.participants) return ''
+  return `<section class="ops-panel">${panelHeader('Participants scoreboard')}
+    <div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>Agent</th><th>Status</th><th>Mission &amp; progress</th><th>Completion time</th><th>Approved catches</th><th>Actions</th></tr></thead>
+    <tbody>${results.participants.map(p => `<tr><th scope="row">${avatar(p)}${esc(p.name)}</th><td>${badge(p.status)}</td>
+      <td>${esc(p.missionTitle || 'Unassigned')}${p.target ? ` · ${p.progress}/${p.target}` : ''}</td><td>${p.elapsedMs == null ? '—' : formatDuration(p.elapsedMs)}</td>
+      <td>${p.approvedReports}</td><td>${button('Manage', 'player-open', { id: p.id })}</td></tr>`).join('')}</tbody></table></div></section>`
+}
+
 function overview(data) {
   const { alive, completed, approved, rejected, eliminated } = count(data)
   const { phase } = data.round
-  return `<section class="ops-hero">
+  return `${alertPause(data.round)}<section class="ops-hero">
       <div class="ops-hero-copy"><p class="ops-overline">JHU ASA · Christmas 2026</p>
         <h1 tabindex="-1">Mission Control</h1>
         <p>${{
@@ -244,6 +331,7 @@ function overview(data) {
       </div>
       <img src="/art/agent.svg" alt="" class="ops-hero-art">
     </section>
+    ${timerPanel(data.round, true)}
     ${waitingPanel(data)}
     <div class="ops-stat-grid">
       ${stat('Registered players', data.players.length, 'people')}
@@ -285,7 +373,7 @@ function playerRows() {
     <thead><tr><th scope="col">Agent</th><th scope="col">Assigned mission</th><th scope="col">Progress</th><th scope="col">Lives</th>
       <th scope="col">Status</th><th scope="col">Registered</th><th scope="col">Last active</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>${filtered.map(player => `<tr>
-      <th scope="row">${esc(player.name)}</th>
+      <th scope="row">${avatar(player)}${esc(player.name)}</th>
       <td>${esc(player.mission?.title || 'Unassigned')}</td>
       <td>${player.mission ? `${player.progress}/${player.mission.target}
         ${player.progress >= player.mission.target ? badge('approved', 'Complete') : ''}` : '—'}</td>
@@ -369,7 +457,7 @@ function reportRows(data) {
 
 function reports(data) {
   const filters = [['pending', 'Pending'], ['approved', 'Approved'], ['rejected', 'Rejected'], ['cancelled', 'Cancelled'], ['all', 'All reports']]
-  return `${pageHeader('Reports inbox', 'Compare each guess with the actual assignment and record your verdict.')}
+  return `${alertPause(data.round)}${pageHeader('Reports inbox', 'Compare each guess with the actual assignment and record your verdict.')}
     <section class="ops-panel">
       <div class="ops-tabs" role="group" aria-label="Filter reports">
         ${filters.map(([id, caption]) => `<button type="button" data-action="report-filter" data-id="${id}" aria-pressed="${id === state.reportStatus}">
@@ -389,7 +477,9 @@ function game(data) {
     paused: button('Resume game', 'resume', { kind: 'primary', icon: 'game' }),
     ended: '',
   }
-  return `${pageHeader('Game control', 'Start, pause or end the current round.')}
+  return `${alertPause(data.round)}${pageHeader('Game control', 'Start, pause or end the current round.')}
+    ${finalePanel(data)}
+    ${timerPanel(data.round)}
     <div class="ops-grid-two">
       <section class="ops-panel">
         ${panelHeader('Current round', null, badge(phase, phaseName[phase]))}
@@ -398,7 +488,7 @@ function game(data) {
         <dl class="ops-brief"><div><dt>Started</dt><dd>${date(startedAt)}</dd></div>
         <div><dt>Ended</dt><dd>${date(endedAt)}</dd></div></dl>
         <div class="ops-actions">${cta[phase]}
-          ${['live', 'paused'].includes(phase) ? button('End game and reveal winners', 'end', { kind: 'danger' }) : ''}
+          ${['live', 'paused'].includes(phase) ? button('End game', 'end', { kind: 'danger' }) : ''}
         </div>
       </section>
       <section class="ops-panel">
@@ -410,11 +500,7 @@ function game(data) {
         ${activeMissions ? '' : '<p class="ops-notice">Add at least one active mission to start the game.</p>'}
       </section>
     </div>
-    ${data.results ? `<section class="ops-panel">
-      ${panelHeader('Final results', `${data.results.winners.length} eligible ${data.results.winners.length === 1 ? 'winner' : 'winners'}`)}
-      ${data.results.winners.length ? `<ul class="ops-winner-list">${data.results.winners.map(winner =>
-        `<li><b>${esc(winner.name)}</b><span>${esc(typeof winner.mission === 'string' ? winner.mission : winner.mission?.title || winner.mission?.description || '')}</span></li>`).join('')}</ul>` : '<p>No agents completed their mission and survived this round.</p>'}
-    </section>` : ''}
+    ${scoreboard(data.results)}
     <section class="ops-panel ops-reset-panel">
       ${panelHeader('New round', 'Save the round summary and return to the lobby. The mission catalog carries forward.', button('Set up new round', 'reset-open', { icon: 'game' }))}
     </section>
@@ -444,6 +530,8 @@ function eventLabel(event) {
 
 function presentation(data) {
   return `${pageHeader('Presentation', 'Send announcements and manage the display queue.', openProjector('primary'))}
+    ${finalePanel(data)}
+    ${timerPanel(data.round, true)}
     <div class="ops-grid-two">
       <section class="ops-panel ops-presentation-controls">
         ${panelHeader('Send announcement')}
@@ -464,7 +552,6 @@ function presentation(data) {
         <div class="ops-actions">
           ${button('Game paused screen', 'paused-screen', { icon: 'screen' })}
           ${button('Return to idle', 'screen-idle')}
-          ${data.results ? button('Replay winner reveal', 'winners', { icon: 'spark' }) : ''}
         </div>
         <a href="#settings" class="ops-text-link">Adjust reveal delay and display time</a>
       </section>
@@ -488,7 +575,7 @@ function eventHistory(data) {
 }
 
 function displayStatus(event) {
-  const now = Date.now()
+  const now = Date.now() + clockOffset
   if (event.status === 'cancelled' || event.status === 'delivered') return event.status
   if (new Date(event.endAt).valueOf() <= now) return 'delivered'
   if (new Date(event.startAt).valueOf() <= now) return 'showing'
@@ -510,6 +597,8 @@ function settings(data) {
       <form class="ops-form" data-form="settings" data-preserve>
         <label class="ops-toggle"><input name="lateJoin" type="checkbox" ${data.round.lateJoin ? 'checked' : ''}>
           <span><b>Allow late registration</b><small>New players can join after the round starts.</small></span></label>
+        <label class="ops-toggle"><input name="pauseOnCatch" type="checkbox" ${data.round.pauseOnCatch ? 'checked' : ''}>
+          <span><b>Pause game on caught alert (Among Us style)</b><small>Approving a catch pauses gameplay and the timer while the Mission Alert plays on the projector.</small></span></label>
         <label class="field ops-field"><span>Elimination reveal delay (seconds)</span>
           <input name="delay" type="number" min="0" max="60" value="${data.round.delay}" required></label>
         <label class="field ops-field"><span>Reveal display time (seconds)</span>
@@ -526,6 +615,7 @@ const views = { overview, players, missions, reports, game, presentation, activi
 function renderSection({ force = false, focus = false } = {}) {
   const view = app.querySelector('#ops-view')
   if (!view || !state.data) return
+  let drafts = []
   if (!force && view.dataset.section === state.current) {
     if (state.current === 'players') {
       const rows = view.querySelector('[data-player-rows]')
@@ -540,18 +630,18 @@ function renderSection({ force = false, focus = false } = {}) {
       }
       return
     }
-    if (view.querySelector('[data-preserve][data-dirty="true"]') || document.activeElement?.closest('[data-preserve]')) {
-      const queue = view.querySelector('[data-event-history]')
-      if (queue) queue.innerHTML = eventHistory(state.data)
-      return
-    }
+    drafts = [...view.querySelectorAll('form[data-preserve]')].filter(form =>
+      form.dataset.roundId === state.data.round.id && (form.dataset.dirty || form.contains(document.activeElement)))
+    if (drafts.length && !['presentation', 'game'].includes(state.current)) return
   }
   const active = document.activeElement
   const restore = view.contains(active) && !focus ? active.dataset : null
   view.dataset.section = state.current
   view.innerHTML = views[state.current](state.data)
   for (const form of view.querySelectorAll('form')) form.dataset.roundId = state.data.round.id
-  if (focus) view.querySelector('h1')?.focus()
+  for (const draft of drafts) view.querySelector(`form[data-form="${draft.dataset.form}"]`)?.replaceWith(draft)
+  if (active?.isConnected && drafts.some(form => form.contains(active))) active.focus({ preventScroll: true })
+  else if (focus) view.querySelector('h1')?.focus()
   else if (restore?.action) {
     [...view.querySelectorAll('[data-action]')].find(el => el.dataset.action === restore.action && el.dataset.id === restore.id)?.focus({ preventScroll: true })
   }
@@ -565,6 +655,7 @@ function showData(data) {
   const previousWaiting = new Set(waitingPlayers(state.data).map(player => player.id))
   const initial = state.auth !== 'staff'
   const changed = initial || typeof data.revision !== 'number' || data.revision !== state.data?.revision
+  clockOffset = new Date(data.serverTime).getTime() - Date.now() || 0
   state.data = data
   state.auth = 'staff'
   state.offline = false
@@ -631,19 +722,22 @@ function playerDialog(player) {
   const history = state.data.reports.filter(report => report.reporterId === player.id || report.targetId === player.id)
   const choices = availableMissions(state.data)
   dialog(player.name, `
-    <div class="ops-player-line">${badge(player.status)}<span>${esc(player.mission?.title || 'Unassigned')}</span></div>
-    ${state.data.round.phase === 'ended' ? '' : `<div class="ops-player-quick ops-actions">
+    <div class="ops-player-line">${avatar(player)}${badge(player.status)}<span>${esc(player.mission?.title || 'Unassigned')}</span></div>
+    ${state.data.round.phase === 'ended' ? '<p class="ops-notice">Adjusting lives or progress automatically updates final winners &amp; awards.</p>' : ''}
+    <div class="ops-player-quick ops-actions">
       ${player.lives > 0 ? button('Remove life', 'life-remove', { id: player.id, kind: 'danger', icon: 'heart' }) : ''}
       ${player.lives === 0 ? button('Revive player', 'life-revive', { id: player.id, kind: 'primary', icon: 'heart' }) :
         button('Add life', 'life-add', { id: player.id, icon: 'heart', disabled: player.lives >= 2 })}
-    </div>`}
+      ${player.mission && player.progress < player.mission.target ? button('Mark mission complete', 'complete', { id: player.id }) : ''}
+      ${player.mission && player.progress > 0 ? button('Undo completion (-1)', 'undo', { id: player.id }) + button('Reset progress (0)', 'zero', { id: player.id }) : ''}
+    </div>
     <form data-form="player" class="ops-form" data-id="${esc(player.id)}">
       <label class="field ops-field"><span>Player name</span><input name="name" value="${esc(player.name)}" minlength="2" maxlength="35" required></label>
-      ${state.data.round.phase === 'ended' ? '' : `<div class="ops-form-grid">
+      <div class="ops-form-grid">
         <label class="field ops-field"><span>Lives (0–2)</span><input name="lives" type="number" min="0" max="2" value="${player.lives}" required></label>
         ${player.mission ? `<label class="field ops-field"><span>Mission progress</span>
           <input name="progress" type="number" min="0" max="${player.mission.target}" value="${player.progress}" required></label>` : ''}
-      </div>`}
+      </div>
       <label class="field ops-field"><span>Replacement PIN</span><input name="pin" type="password" inputmode="numeric" autocomplete="off"
         pattern="[0-9]{4}" maxlength="4" placeholder="Leave blank to keep the current PIN"></label>
       <p class="ops-form-error" role="alert"></p>
@@ -711,7 +805,7 @@ function reportDecision(id, approved) {
   if (!report) return
   const title = approved ? 'Approve this report?' : 'Reject this report?'
   const message = approved
-    ? `${report.targetName} will be eliminated and their mission will be revealed on the projector.`
+    ? `${report.targetName} will be eliminated and their mission will be revealed on the projector. The reporter stays anonymous on the projector. ${state.data.round.pauseOnCatch ? 'Approval pauses the game and timer.' : 'Approval will not pause the game.'}`
     : `${report.reporterName} will lose one life. If it was their last life, they will be eliminated.`
   return confirmed(title, message, approved ? 'Approve report' : 'Reject report', true).then(ok => {
     if (ok) return action('review', { id, decision: approved ? 'approved' : 'rejected' }, `Report ${approved ? 'approved' : 'rejected'}.`)
@@ -724,6 +818,13 @@ async function changeLife(id, adjustment) {
   const lives = Math.max(0, Math.min(2, adjustment + player.lives))
   if (lives === 0 && !await confirmed('Eliminate this player?', `This will remove ${player.name}’s last life.`, 'Remove life', true)) return
   if (await action('playerEdit', { id, lives }, player.lives === 0 ? 'Player revived.' : 'Lives updated.')) {
+    const updated = state.data.players.find(item => item.id === id)
+    if (updated) playerDialog(updated)
+  }
+}
+
+async function editProgress(id, patch) {
+  if (await action('playerEdit', { id, ...patch }, 'Mission progress updated.')) {
     const updated = state.data.players.find(item => item.id === id)
     if (updated) playerDialog(updated)
   }
@@ -812,8 +913,8 @@ const clickHandlers = {
   resume() { return action('phase', { phase: 'live' }, 'Game resumed.') },
   async end() {
     const roundId = state.data.round.id
-    if (await confirmed('End game and reveal winners?', 'The round’s results will be saved and the winner reveal will be queued on the projector.', 'End game', true)) {
-      await action('phase', { phase: 'ended', roundId }, 'Game ended. Winner reveal queued.')
+    if (await confirmed('End game?', `${state.pendingCount ? 'Warning: ' + state.pendingCount + (state.pendingCount === 1 ? ' pending report' : ' pending reports') + ' will be cancelled if you end now. ' : ''}This plays the Game Over animation on the projector. You will then trigger the Winner Reveal sequence when ready.`, 'End game', true)) {
+      await action('phase', { phase: 'ended', roundId }, 'Game ended. Game Over is on the projector.')
     }
   },
   'reset-open'() { resetDialog() },
@@ -824,7 +925,21 @@ const clickHandlers = {
   },
   'paused-screen'() { return action('announce', { title: 'Game paused', message: 'Please wait for Santa’s signal to resume.' }, 'Pause announcement queued.') },
   replay(id) { return action('replay', { id }, 'Replay queued.') },
-  winners() { return action('revealWinners', {}, 'Winner replay queued.') },
+  stage(key) {
+    const payload = ['0','1','all'].includes(key) ? { op: 'awards', index: key === 'all' ? key : Number(key) } : { op: key }
+    return action('finale', payload)
+  },
+  'winner-step'(op) { return action('finale', { op }) },
+  'winner-jump'(index) { return action('finale', { op: 'winner', index: Number(index) }) },
+  vote(playerId, target) { return action('finale', { op: 'verdict', playerId, verdict: target.dataset.verdict || null }) },
+  'timer-op'(op) { return action('timer', { op }) },
+  'timer-adjust'(delta) { return action('timer', { op: 'adjust', deltaSec: Number(delta) }) },
+  complete(id) { return editProgress(id, { complete: true }) },
+  zero(id) { return editProgress(id, { complete: false }) },
+  undo(id) {
+    const player = state.data.players.find(item => item.id === id)
+    if (player?.progress > 0) return editProgress(id, { progress: player.progress - 1 })
+  },
   async seed() {
     if (await confirmed('Load demo data?', 'This adds sample missions and fictional players to the demo environment.', 'Load demo data')) {
       await action('seed', {}, 'Demo data loaded.')
@@ -899,9 +1014,12 @@ const formHandlers = {
   },
   announcement(form, fields) { return action('announce', fields, 'Announcement queued.', form) },
   countdown(form, fields) { return action('countdown', { seconds: Number(fields.seconds) }, 'Countdown queued.', form) },
+  timer(form, fields) {
+    return action('timer', { op: 'configure', enabled: fields.enabled === 'on', durationSec: Math.round(Number(fields.minutes) * 60) }, 'Timer updated.', form)
+  },
   settings(form, fields) {
     return action('settings', {
-      lateJoin: fields.lateJoin === 'on', delay: Number(fields.delay), duration: Number(fields.duration),
+      pauseOnCatch: fields.pauseOnCatch === 'on', lateJoin: fields.lateJoin === 'on', delay: Number(fields.delay), duration: Number(fields.duration),
     }, 'Settings saved.', form)
   },
 }
@@ -915,7 +1033,7 @@ app.addEventListener('click', async event => {
   if (!target || state.busy) return
   const handler = clickHandlers[target.dataset.action]
   if (!handler) return
-  try { await handler(target.dataset.id) } catch (error) { toast(error.message, 'error') }
+  try { await handler(target.dataset.id, target) } catch (error) { toast(error.message, 'error') }
   updateShell()
   if (state.current !== 'reports' && target.dataset.action !== 'menu') renderSection()
 })
@@ -954,10 +1072,23 @@ window.addEventListener('hashchange', () => {
 loading()
 startWatch()
 window.setInterval(() => {
-  if (state.current !== 'presentation' || !state.data) return
+  if (!state.data) return
+  const stage = app.querySelector('[data-projector-stage]')
+  if (stage) {
+    const caption = projectorCaption(state.data, stage.dataset.projectorStage)
+    if (stage.textContent !== caption) stage.textContent = caption
+  }
+  if (state.current !== 'presentation') return
   const statuses = new Map(state.data.events.map(event => [event.id, displayStatus(event)]))
   for (const cell of app.querySelectorAll('[data-event-status]')) {
     const status = statuses.get(cell.dataset.eventStatus)
     if (status && label(status) !== cell.textContent) cell.innerHTML = badge(status)
   }
 }, 1000)
+
+window.setInterval(() => {
+  const clock = app.querySelector('[data-clock]')
+  if (!clock) return
+  const value = timerText(state.data?.round.timer)
+  if (clock.textContent !== value) clock.textContent = value
+}, 250)

@@ -25,6 +25,19 @@ const icons = {
   present: '<path d="M4 10h16v10H4zM3 7h18v3H3zm9 0v13m0-13C6 7 6 2 9 3c2 0 3 4 3 4Zm0 0c6 0 6-5 3-4-2 0-3 4-3 4Z"/>',
 };
 let snapshot;
+let serverOffset = 0;
+function timerText(timer) {
+  const ms = timer.running && timer.endsAt ? Date.parse(timer.endsAt) - Date.now() - serverOffset : timer.remainingMs;
+  const seconds = Math.ceil(Math.max(0, ms) / 1000);
+  return [Math.floor(seconds / 60), seconds % 60].map(part => String(part).padStart(2, '0')).join(':');
+}
+window.setInterval(() => {
+  const readout = app.querySelector('[data-player-clock]');
+  if (!readout || !snapshot?.round.timer) return;
+  const value = timerText(snapshot.round.timer);
+  if (readout.textContent !== value) readout.textContent = value;
+}, 250);
+
 let view = 'mission';
 let overlay = null;
 let offline = false;
@@ -51,6 +64,7 @@ const rememberRules = (id) => setLocal(`ssm-rules-${id}`, 'yes');
 function header(inGame) {
   return `<header class="player-header"><div class="player-wrap player-header-inner">
     <a class="player-brand" href="/" aria-label="Santa’s Secret Mission home"><span class="player-brand-mark">${lineIcon('mail')}</span><span><strong>Santa’s Secret Mission</strong><small>JHU ASA</small></span></a>
+    ${inGame && snapshot.round.timer?.enabled && ['live', 'paused'].includes(snapshot.round.phase) ? `<span class="player-timer" role="timer" aria-label="Game time remaining" data-player-clock>${timerText(snapshot.round.timer)}</span>` : ''}
     <button class="player-header-rules" type="button" data-act="rules">${lineIcon('book')} <span>${inGame ? 'Rules' : 'How to play'}</span></button>
   </div></header>`;
 }
@@ -106,11 +120,11 @@ function missionCard(me, active) {
   const { title, description, target } = me.mission;
   const done = me.progress >= target;
   const percent = Math.max(0, Math.min(100, 100 * me.progress / target));
-  return `<section class="player-mission-card" data-mission-destination tabindex="-1">
+  return `<section class="player-mission-card" ${done ? 'data-accomplished' : ''} data-mission-destination tabindex="-1">
     <div class="player-mission-head"><span>${lineIcon('lock')} Your secret mission</span><span class="player-dossier-decoration" aria-hidden="true">${lineIcon('sparkle')}</span></div>
     <h2>${esc(title)}</h2><p class="player-mission-description">${esc(description)}</p>
     <div class="player-progress">
-      ${done ? `<div class="player-complete">${lineIcon('check')} Mission complete</div>` : ''}
+      ${done ? `<div class="player-complete">${lineIcon('check')} Mission accomplished!</div>` : ''}
       <div class="player-progress-header"><span>Progress</span><strong>${me.progress} / ${target}</strong></div>
       <div class="player-progress-bar" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="${target}" aria-valuenow="${me.progress}"><span style="width:${percent}%"></span></div>
       ${done && active ? '<p class="player-complete-caption">Stay undercover until the game ends.</p>' : ''}
@@ -127,12 +141,12 @@ function dashboardContent() {
   const eliminated = me.status === 'eliminated' || me.lives === 0;
   const active = round.phase === 'live' && !eliminated;
   return `<div class="player-dash-top">
-      <div class="player-agent-identity">${character('emblem', 'player-agent-avatar')}<div><div class="player-dash-status">${phaseBadge(round)}</div><h1>Agent ${esc(me.name)}</h1></div></div>
+      <div class="player-agent-identity">${character(esc(me.avatar || 'elf-1'), 'player-agent-avatar')}<div><div class="player-dash-status">${phaseBadge(round)}</div><h1>Agent ${esc(me.name)}</h1></div></div>
       ${lifeCounter(me)}
     </div>
     ${eliminated ? `<section class="player-out"><div><p class="player-overline">Eliminated</p><h2>You’ve been caught.</h2><p>Your mission file is now read-only.</p></div>${character('caught')}</section>` : ''}
-    ${round.phase === 'ended' && !eliminated ? `<section class="player-result ${winner ? 'player-winner' : ''}">${lineIcon(winner ? 'present' : 'lock')}<div><h2>${winner ? 'Mission accomplished!' : 'This round has ended'}</h2><p>${winner ? 'You completed your mission and survived the round.' : 'Winning agents finished their whole mission and survived the round.'}</p></div></section>` : ''}
-    ${round.phase === 'paused' && !eliminated ? `<div class="player-phase-note">${lineIcon('lock')} Mission progress and reports are paused.</div>` : ''}
+    ${round.phase === 'ended' && snapshot.revealed && !eliminated ? `<section class="player-result ${winner ? 'player-winner' : ''}">${lineIcon(winner ? 'present' : 'lock')}<div><h2>${winner ? 'Mission accomplished!' : 'Round complete'}</h2><p>${winner ? 'You completed your mission and survived the round.' : 'Thanks for playing, agent.'}</p></div></section>` : ''}
+    ${round.phase === 'paused' && !round.pausedByAlert && !snapshot.alert && !eliminated ? `<div class="player-phase-note">${lineIcon('lock')} Mission progress and reports are paused.</div>` : ''}
     ${missionCard(me, active)}
     ${active ? `<button class="player-dash-report" data-act="nav" data-view="report" type="button"><span class="player-report-symbol">${lineIcon('search')}</span><span><strong>Report a suspect</strong><small>Choose an agent and guess their mission.</small></span></button>` : ''}`;
 }
@@ -182,12 +196,15 @@ function reportPanel() {
 
 function accountPanel() {
   return `<div class="player-panel-heading"><p class="player-overline">Private profile</p><h1>Account</h1></div>
-    <section class="player-account-card"><div class="player-account-avatar">${lineIcon('user')}</div><h2>Agent ${esc(snapshot.me.name)}</h2><p>Use your name and secret PIN to sign back in from another device. Ask an event organizer to reset your PIN if you forget it.</p><button class="player-btn player-btn-outline" data-act="logout-dialog" type="button">${lineIcon('exit')} Sign out</button></section>`;
+    <section class="player-account-card">${character(esc(snapshot.me.avatar || 'elf-1'), 'player-account-avatar')}<h2>Agent ${esc(snapshot.me.name)}</h2><p>Use your name and secret PIN to sign back in from another device. Ask an event organizer to reset your PIN if you forget it.</p><button class="player-btn player-btn-outline" data-act="logout-dialog" type="button">${lineIcon('exit')} Sign out</button></section>`;
 }
 
 function dashboard() {
   return `${header(true)}<main class="player-dash ${snapshot.me.lives === 0 || snapshot.me.status === 'eliminated' ? 'player-desaturated' : ''}">
-    <div class="player-dash-inner">${view === 'report' ? reportPanel() : view === 'account' ? accountPanel() : dashboardContent()}</div>
+    <div class="player-dash-inner">
+      ${snapshot.round.phase === 'ended' && !snapshot.revealed ? '<section class="player-result"><div><h2>Game Over — Eyes on the main screen!</h2><p>Gather at the stage for the winner reveal.</p></div></section>' : ''}
+      ${snapshot.alert || (snapshot.round.phase === 'paused' && snapshot.round.pausedByAlert) ? '<div class="player-mission-alert" role="status">⚠ MISSION ALERT — Eyes on the main screen!</div>' : ''}
+      ${view === 'report' ? reportPanel() : view === 'account' ? accountPanel() : dashboardContent()}</div>
   </main><nav class="player-tabs" aria-label="Player dashboard">${routes.map(([id, label, image]) => `<button type="button" data-act="${id === 'rules' ? 'rules' : 'nav'}" data-view="${id}" ${view === id ? 'aria-current="page"' : ''}>${lineIcon(image)}<span>${label}</span></button>`).join('')}</nav>`;
 }
 
@@ -390,8 +407,13 @@ function render({ preserveInput = false } = {}) {
 }
 
 function snapshotsChanged(old, incoming) {
-  return JSON.stringify([old?.round, old?.me, old?.reports, old?.winner]) !==
-    JSON.stringify([incoming.round, incoming.me, incoming.reports, incoming.winner]);
+  function visibleState(data) {
+    if (!data) return null;
+    const timer = data.round.timer;
+    return [data.me, data.reports, data.winner, data.revealed, data.alert,
+      { ...data.round, timer: timer && { ...timer, remainingMs: timer.running ? null : timer.remainingMs } }];
+  }
+  return JSON.stringify(visibleState(old)) !== JSON.stringify(visibleState(incoming));
 }
 
 function update(incoming) {
@@ -402,6 +424,10 @@ function update(incoming) {
   const oldReports = new Map((snapshot?.reports || []).map(report => [report.id, report.status]));
   const previousRound = snapshot?.round;
   const recovering = offline;
+  const timer = incoming.round.timer;
+  const sampledAt = incoming.serverTime ? Date.parse(incoming.serverTime) :
+    timer?.running ? Date.parse(timer.endsAt) - timer.remainingMs : Date.now();
+  serverOffset = sampledAt - Date.now() || 0;
   snapshot = incoming;
   offline = false;
   const roundChanged = previousRound?.id !== incoming.round.id;
@@ -560,7 +586,7 @@ async function changeProgress(delta, button) {
     await api('/api/progress', { delta, requestId, roundId: snapshot.round.id, missionId: mission?.id });
     progressRetry = null;
     await refresh();
-    if (delta === 1 && mission && before < mission.target && snapshot.me.progress >= mission.target) toast('Mission complete! Stay undercover.');
+    if (delta === 1 && mission && before < mission.target && snapshot.me.progress >= mission.target) toast('Mission accomplished! Stay undercover.');
   } catch (error) {
     progressRetry = error.status === 0 ? { key, id: requestId } : null;
     toast(error.message, 'error');

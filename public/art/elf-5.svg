@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="g5-title">
+  <title id="g5-title">Twin Puffs Trickster — Black Christmas spy-elf with twin afro puffs, red ribbons, holly pin, emerald elf hat, and candy cane</title>
+  <defs>
+    <radialGradient id="g5-bg" cx=".46" cy=".42" r=".66">
+      <stop stop-color="#385b4c"/>
+      <stop offset=".62" stop-color="#1e4035"/>
+      <stop offset="1" stop-color="#0f271f"/>
+    </radialGradient>
+    <linearGradient id="g5-skin" x1=".1" y1="0" x2=".92" y2="1">
+      <stop stop-color="#d49764"/>
+      <stop offset="1" stop-color="#9e623d"/>
+    </linearGradient>
+    <linearGradient id="g5-elfhat" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#377b5c"/>
+      <stop offset="1" stop-color="#1d4d38"/>
+    </linearGradient>
+    <linearGradient id="g5-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f8dea2"/>
+      <stop offset=".5" stop-color="#e4b979"/>
+      <stop offset="1" stop-color="#b47f3f"/>
+    </linearGradient>
+    <pattern id="g5-grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r=".75" fill="#fff3d9" opacity=".16"/>
+      <circle cx="14" cy="11" r=".55" fill="#fff3d9" opacity=".24"/>
+      <circle cx="6" cy="16" r=".6" fill="#13201a" opacity=".32"/>
+      <circle cx="18" cy="5" r=".5" fill="#13201a" opacity=".36"/>
+    </pattern>
+    <path id="g5-spark" d="M0-14C1.6-3.8 3.8-1.6 14 0 3.8 1.6 1.6 3.8 0 14-1.6 3.8-3.8 1.6-14 0-3.8-1.6-1.6-3.8 0-14Z"/>
+    <path id="g5-fir" d="M0 0 15 28H8l19 27H17l21 26H-38l21-26H-27l19-27h-7Z"/>
+    <clipPath id="g5-clip"><circle cx="180" cy="180" r="152"/></clipPath>
+    <clipPath id="g5-cane">
+      <path d="M242 298l12-62q4-20 18-18 14 2 11 18-2 8-10 7-4-1-3-6 1-5-4-6-5-1-7 8l-11 61Z"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="180" cy="336" rx="102" ry="8" fill="#081c15" opacity=".4"/>
+
+  <g clip-path="url(#g5-clip)">
+    <!-- Evergreen sky & grain -->
+    <rect x="26" y="26" width="308" height="308" fill="url(#g5-bg)"/>
+    <rect x="26" y="26" width="308" height="308" fill="url(#g5-grain)"/>
+
+    <!-- Inner decorative rings -->
+    <circle cx="180" cy="180" r="142" fill="none" stroke="#e4b979" stroke-width="1" opacity=".32"/>
+    <circle cx="180" cy="180" r="136" fill="none" stroke="#e4b979" stroke-width="1" stroke-dasharray="2 6" opacity=".28"/>
+
+    <!-- Snowy pine hills & firs -->
+    <path d="M26 268q46-32 98-20 70-44 144-8 42-8 70 28v70H26Z" fill="#2e5144"/>
+    <path d="M26 292q52-22 114-10 54-18 92-8 56 0 106 18v46H26Z" fill="#416455"/>
+    <g fill="#618272" opacity=".58">
+      <use href="#g5-fir" transform="translate(62 178) scale(.56 .88)"/>
+      <use href="#g5-fir" transform="translate(298 174) scale(.6 .92)"/>
+      <use href="#g5-fir" transform="translate(92 218) scale(.38 .6)"/>
+    </g>
+    <g fill="#a4b698" opacity=".5">
+      <path d="m62 178 9 20-9-3-9 4Zm236-4 10 22-10-3-10 4Z"/>
+    </g>
+
+    <!-- Inner stars -->
+    <g fill="#f1d49c" opacity=".84">
+      <use href="#g5-spark" transform="translate(70 156) scale(.44)"/>
+      <use href="#g5-spark" transform="translate(294 146) scale(.56)"/>
+      <use href="#g5-spark" transform="translate(180 46) scale(.44)"/>
+      <use href="#g5-spark" transform="translate(64 218) scale(.38)"/>
+      <use href="#g5-spark" transform="translate(296 218) scale(.42)"/>
+      <circle cx="80" cy="70" r="1.8"/><circle cx="282" cy="70" r="1.8"/>
+      <circle cx="54" cy="190" r="1.6"/><circle cx="308" cy="182" r="1.7"/>
+    </g>
+
+    <!-- Joyful twin afro puffs -->
+    <!-- Left puff -->
+    <path d="M84 128c-11-7-13-22-4-32-5-13 5-27 19-27 6-13 24-17 36-8 13-5 27 4 27 18 11 7 12 23 2 33 4 12-5 25-18 25-8 10-25 11-35 2-12 5-26-1-27-11Z" fill="#201b18" stroke="#151714" stroke-width="4.4" stroke-linejoin="round"/>
+    <!-- Right puff -->
+    <path d="M276 128c11-7 13-22 4-32 5-13-5-27-19-27-6-13-24-17-36-8-13-5-27 4-27 18-11 7-12 23-2 33-4 12 5 25 18 25 8 10 25 11 35 2 12 5 26-1 27-11Z" fill="#201b18" stroke="#151714" stroke-width="4.4" stroke-linejoin="round"/>
+    <!-- Puff spiral highlights -->
+    <g fill="none" stroke="#5a4536" stroke-width="2.1" stroke-linecap="round">
+      <path d="M96 96q6-9 16-6m10-10q10-4 15 5m-39 24q-4 10 6 15"/>
+      <path d="M264 96q-6-9-16-6m-10-10q-10-4-15 5m39 24q4 10-6 15"/>
+    </g>
+
+    <!-- Red satin ribbons tying twin puffs -->
+    <g fill="#c93d34" stroke="#2c1b17" stroke-width="3.2" stroke-linejoin="round">
+      <!-- Left ribbon bow & band -->
+      <path d="M126 132q12-10 22-4l-6 14q-12-2-20 4Z"/>
+      <path d="M128 130l-18-8 6 16Zm16-2 10-14 6 14Z"/>
+      <!-- Right ribbon bow & band -->
+      <path d="M234 132q-12-10-22-4l6 14q12-2 20 4Z"/>
+      <path d="M232 130l18-8-6 16Zm-16-2-10-14-6 14Z"/>
+    </g>
+
+    <!-- Festive cranberry holiday cardigan -->
+    <path d="M88 338q14-68 74-84h36q60 16 74 84Z" fill="#b43c34" stroke="#261a16" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M96 336q16-56 64-72l-4 72Z" fill="#cc4e42"/>
+    <path d="M180 264v74" fill="none" stroke="#7c2520" stroke-width="3"/>
+    <circle cx="180" cy="296" r="4.2" fill="url(#g5-gold)" stroke="#4c3114" stroke-width="1.5"/>
+    <circle cx="180" cy="318" r="4.2" fill="url(#g5-gold)" stroke="#4c3114" stroke-width="1.5"/>
+
+    <!-- Neck -->
+    <path d="M162 226q18 9 36 0l5 28-23 14-23-14Z" fill="#a86a42" stroke="#2e1e16" stroke-width="4.2"/>
+
+    <!-- Cozy thick cream knit collar -->
+    <path d="M126 254q16-14 34-8 20 12 40 0 18-6 34 8l-8 24q-22-6-46 8-24-14-46-8Z" fill="#f9ebd1" stroke="#2c231c" stroke-width="4.4" stroke-linejoin="round"/>
+    <g fill="none" stroke="#d5b68a" stroke-width="2" stroke-linecap="round">
+      <path d="M140 256l-4 18m16-16-2 18m16-12v18m14-10v18m14-18v18m16-18 2 18m16-16 4 18"/>
+    </g>
+
+    <!-- Pointed elf ears -->
+    <path d="M126 184c-17-4-33-13-38-30-2-6 1-9 7-7 15 4 24 8 33 17Zm108 0c17-4 33-13 38-30 2-6-1-9-7-7-15 4-24 8-33 17Z" fill="#c78856" stroke="#2e1e16" stroke-width="4.4" stroke-linejoin="round"/>
+    <path d="M100 160q12 4 20 11m140-11q-12 4-20 11" fill="none" stroke="#854e2e" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Face -->
+    <path d="M128 158q6-40 52-42 46 2 52 42 5 40-15 62-15 16-37 17-22-1-37-17-20-22-15-62Z" fill="url(#g5-skin)" stroke="#2e1e16" stroke-width="4.8"/>
+    <path d="M130 192q8 31 32 40 18 6 36-2 17-7 28-23-16 14-42 15-34 2-54-30Z" fill="#894f2f" opacity=".36"/>
+    <!-- Cheerful rosy blush -->
+    <ellipse cx="146" cy="194" rx="10" ry="4.8" fill="#d96b59" opacity=".5"/>
+    <ellipse cx="214" cy="194" rx="10" ry="4.8" fill="#d96b59" opacity=".5"/>
+
+    <!-- Smooth hair cap & bangs curve -->
+    <path d="M128 152q8-36 52-38 44 2 52 38-14-16-52-18-38 2-52 18Z" fill="#201b18"/>
+
+    <!-- Playful emerald elf hat perched between twin puffs -->
+    <g transform="rotate(-6 180 118)">
+      <path d="M148 118q8-46 34-62 24-12 46 6-18 2-20 18l4 38Z" fill="url(#g5-elfhat)" stroke="#1a291f" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M160 106q8-32 26-44" fill="none" stroke="#6aa586" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+      <!-- Zigzag gold hat trim band -->
+      <path d="M142 118q38-10 76 0l-4 14q-34-8-68 0Z" fill="url(#g5-gold)" stroke="#2c2219" stroke-width="3.6" stroke-linejoin="round"/>
+      <!-- Tiny gold bell at hat tip -->
+      <circle cx="228" cy="64" r="8" fill="url(#g5-gold)" stroke="#4c3114" stroke-width="2.2"/>
+      <path d="M225 66q3 2 6 0" fill="none" stroke="#5c3814" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Bright holly-leaf pin proudly perched on emerald elf hat band -->
+    <g transform="translate(152 117) rotate(-14)">
+      <path d="M0 0q-12-12-22-4 5 8 0 14 12 4 22-10Z" fill="#2b6e4e" stroke="#182a1e" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M0 0q12-12 22-4-5 8 0 14-12 4-22-10Z" fill="#3a8560" stroke="#182a1e" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="-4" cy="2" r="4.4" fill="#d43d35" stroke="#3c1814" stroke-width="1.4"/>
+      <circle cx="4" cy="2" r="4.4" fill="#d43d35" stroke="#3c1814" stroke-width="1.4"/>
+      <circle cx="0" cy="-3" r="4.4" fill="#e65347" stroke="#3c1814" stroke-width="1.4"/>
+      <circle cx="-1" cy="-4.2" r="1.2" fill="#ffd8cc"/>
+    </g>
+
+    <!-- Cheerful arched brows -->
+    <path d="M143 158q10-8 21-2m32 0q11-6 21 2" fill="none" stroke="#281a13" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Joyful sparkling eyes -->
+    <ellipse cx="154" cy="175" rx="9.2" ry="7.4" fill="#fff8ec" stroke="#231914" stroke-width="2.1"/>
+    <circle cx="155" cy="175" r="6" fill="#29150d"/>
+    <circle cx="155" cy="175" r="2.8" fill="#120a07"/>
+    <circle cx="157.5" cy="172.2" r="2.3" fill="#ffffff"/>
+    <circle cx="152.5" cy="177.5" r="1.1" fill="#fff3d9"/>
+
+    <ellipse cx="206" cy="175" rx="9.2" ry="7.4" fill="#fff8ec" stroke="#231914" stroke-width="2.1"/>
+    <circle cx="205" cy="175" r="6" fill="#29150d"/>
+    <circle cx="205" cy="175" r="2.8" fill="#120a07"/>
+    <circle cx="207.5" cy="172.2" r="2.3" fill="#ffffff"/>
+    <circle cx="202.5" cy="177.5" r="1.1" fill="#fff3d9"/>
+
+    <!-- Cute button nose -->
+    <path d="M179 180q-5 9-1 13 4 3 10 0" fill="none" stroke="#784225" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Big beaming joyful smile -->
+    <path d="M156 202q24 14 48 0-6 24-24 24-18 0-24-24Z" fill="#63231f" stroke="#3b1814" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M160 204q20 10 40 0-4 9-20 10-16-1-20-10Z" fill="#fff8ea"/>
+    <path d="M170 220q10-6 20 0-5 5-10 5-5 0-10-5Z" fill="#cc5952"/>
+
+    <!-- Festive striped candy cane prop -->
+    <g clip-path="url(#g5-cane)">
+      <rect x="234" y="210" width="60" height="98" fill="#fff5e0"/>
+      <g fill="#cf3d35">
+        <path d="M236 226l54-12v10l-54 12Z"/>
+        <path d="M236 246l54-12v10l-54 12Z"/>
+        <path d="M236 266l54-12v10l-54 12Z"/>
+        <path d="M236 286l54-12v10l-54 12Z"/>
+      </g>
+    </g>
+    <path d="M242 298l12-62q4-20 18-18 14 2 11 18-2 8-10 7-4-1-3-6 1-5-4-6-5-1-7 8l-11 61Z" fill="none" stroke="#2c1d18" stroke-width="3.6" stroke-linejoin="round"/>
+    <!-- Hand cradling candy cane -->
+    <path d="M234 276q8-12 18-9 6 2 3 10 8-2 10 4 2 7-7 11 4 3 1 8-6 7-19 4-11-3-10-16Z" fill="url(#g5-skin)" stroke="#482919" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M252 280l-9 8m11 3-9 6" fill="none" stroke="#854e2e" stroke-width="1.8" stroke-linecap="round"/>
+
+    <rect x="26" y="26" width="308" height="308" fill="url(#g5-grain)" opacity=".3"/>
+  </g>
+
+  <!-- Antique gold medallion border -->
+  <circle cx="180" cy="180" r="152" fill="none" stroke="#e4b979" stroke-width="2.8"/>
+  <circle cx="180" cy="180" r="147" fill="none" stroke="#d4a969" stroke-width="1" opacity=".42"/>
+
+  <!-- Outer corner sparkles -->
+  <g fill="#e6ba76">
+    <use href="#g5-spark" transform="translate(318 66) scale(.9)"/>
+    <use href="#g5-spark" transform="translate(42 74) scale(.64)"/>
+    <use href="#g5-spark" transform="translate(324 278) scale(.56)"/>
+    <use href="#g5-spark" transform="translate(38 282) scale(.5)"/>
+    <circle cx="298" cy="46" r="2.2"/><circle cx="60" cy="52" r="1.9"/>
+    <circle cx="332" cy="258" r="1.9"/><circle cx="28" cy="262" r="1.8"/>
+  </g>
+</svg>
