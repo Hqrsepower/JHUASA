@@ -24,6 +24,50 @@ const DEMO_MISSIONS = [
   ['Ugly Sweater Surveillance', 'Ask a different guest to describe their ideal ugly Christmas sweater.', 3],
   ['Operation Snow Day', 'Ask a different guest to name something they would do on a snow day.', 3],
 ];
+const EVENT_MISSIONS = [
+  ['Afrobeats Encore', 'Get someone to sing at least 10 seconds of a Davido or Sean Paul song (or any African or Caribbean song of your choice) without playing it for them.', 1],
+  ['Jollof Diplomacy', 'Get someone to passionately defend their country’s jollof or rice and peas without mentioning either dish yourself.', 1],
+  ['Dinner Serenade', 'Convince someone to serenade their plate of food using a Burna Boy or Popcaan song (or any African or Caribbean song of your choice).', 1],
+  ['Dance Lesson', 'Get two people to teach you an African or Caribbean dance move and perform it alongside you.', 2],
+  ['Santa’s Tab', 'Get someone to translate “Santa owes me money” into an African or Caribbean language or dialect.', 1],
+  ['Holiday Remix', 'Convince someone to improvise a Christmas remix of any African or Caribbean song.', 1],
+  ['Beverage Debate', 'Start a heated debate about whether zobo/sorrel or Chapman is better, involving at least three other people.', 1],
+  ['Album Cover Shoot', 'Convince three people to pose with you as if you’re shooting an Afrobeats, soca, or dancehall album cover.', 1],
+  ['Goodbye, Plantain', 'Get someone to deliver an emotional farewell to their last piece of plantain before eating it.', 1],
+  ['GOAT Debate', 'Get two people to passionately argue over who the greatest African or Caribbean artist of all time is.', 1],
+  ['UNO: Voluntary Draw', 'UNO: Convince someone to voluntarily draw three cards despite having a playable card.', 1],
+  ['UNO: House Rule Hoax', 'UNO: Convince someone that a completely made-up UNO rule exists and get them to defend it to another player.', 1],
+  ['UNO: Sincere Apology', 'UNO: Get someone to sincerely apologize to another player before playing a +2 or +4 card.', 1],
+  ['UNO: Crowd Chant', 'UNO: Get at least three players to chant your name before you draw a card.', 1],
+  ['Board Game Seat Swap', 'Any board game: Convince two players to swap seats in the middle of a game without switching their cards or pieces.', 1],
+  ['Codenames: Sabotage', 'Codenames: Convince your team to guess an incorrect word on three consecutive turns.', 3],
+  ['Monopoly: Payment Plan', 'Monopoly: Convince another player to let you pay your rent in installments.', 1],
+  ['Mancala: Pet Stone', 'Mancala: Give one of the stones a name and get your opponent to refer to it by that name at least twice.', 2],
+  ['Dominoes: Play-by-Play', 'Dominoes: Get another player to announce their moves like a professional sports commentator for three consecutive turns.', 3],
+  ['CAH: Standing Ovation', 'Cards Against Humanity: Get at least three different people to stand up while reading their answers.', 3],
+  ['Mystery Applause', 'Start a round of applause, whether sarcastic or genuine, and get at least four people to join without explaining why.', 1],
+  ['The Last Serving', 'Convince someone to give you some of their food AFTER that particular food has run out at the serving station.', 1],
+  ['Christmas Choir', 'Get at least three people to join you in singing a Christmas song.', 1],
+  ['Scrooge Trap', 'Get three people to say “Bah, Humbug!” without saying the phrase yourself.', 3],
+  ['VIP Escort', 'Get someone to act as your personal bodyguard and escort you across the room.', 1],
+  ['Fishing for Compliments', 'Get three different people to compliment something you’re wearing without directly asking for a compliment.', 3],
+  ['Fake Fun Fact', 'Make up a ridiculous fun fact, convince someone it’s real, and get them to tell another person.', 1],
+  ['Mistletoe Drop', 'Seamlessly weave the word “mistletoe” into three separate conversations within 10 minutes without getting called out.', 3],
+  ['Undeserved Praise', 'Get someone to clap for you or congratulate you for accomplishing something ridiculously unimpressive, such as finishing your drink or successfully opening a door.', 1],
+  ['Food Photoshoot', 'Convince someone to take a picture of you posing with your food and get them to retake it at least twice because you’re dissatisfied with how you look.', 2],
+  ['Top Five Food Ranking', 'Convince someone to rank the top five African or Caribbean countries based on food alone, and get at least one other person to challenge their ranking.', 1],
+  ['Starstruck Reenactment', 'Get someone to perform a dramatic reenactment of how they would react if their favorite African or Caribbean artist walked into the room.', 1],
+  ['Dance-Off Judges', 'Get two people to teach you competing versions of the same African or Caribbean dance move, then make them judge whose version is better.', 1],
+  ['Fake Award Speech', 'Convince someone to give a formal acceptance speech for an award you just made up and presented to them.', 1],
+  ['Michelin Food Critic', 'Get someone to describe their favorite African or Caribbean dish as if they were a Michelin-star restaurant critic.', 1],
+  ['Best Christmas Party Debate', 'Start a conversation about which African or Caribbean country would throw the best Christmas party and get at least four people involved.', 1],
+  ['New Nickname', 'Get someone to give you a new nickname and convince at least two other people to call you by it for the rest of the night.', 2],
+  ['Celebrity Introduction', 'Get someone to introduce you to another person as if you’re a celebrity they’ve been dying to meet.', 1],
+  ['Christmas Interview', 'Convince someone to let you conduct a fake interview with them about their Christmas plans, complete with at least three serious questions.', 3],
+  ['Mundane Toast', 'Get someone to toast to something incredibly mundane, such as the existence of forks or the invention of socks.', 1],
+  ['Unnecessary Announcement', 'Get someone to make a formal public announcement about something completely unnecessary, such as the fact that you’ve finished your drink.', 1],
+  ['The Musical Detective', 'Get someone to hum a song, then convince a second person to identify it without giving them any hints.', 1],
+];
 
 class ApiError extends Error {
   constructor(status, message, headers = {}) {
@@ -1106,6 +1150,16 @@ function applyStaffAction(state, input, now, env, prepared, reviewer) {
       controlFinale(round, { op: 'startWinners' });
       const event = queueEvent(state, 'winners', { title: 'Winner spotlight' }, now, { duration: Math.max(12, round.duration) });
       return { detail: `${round.results.winners.length} winners`, eventId: event.id };
+    }
+    case 'loadEventMissions': {
+      let added = 0;
+      for (const [title, description, target] of EVENT_MISSIONS) {
+        if (!Object.values(state.missions).some(mission => normalized(mission.title) === normalized(title))) {
+          saveMission(state, { title, description, target, active: true }, now);
+          added += 1;
+        }
+      }
+      return added ? { detail: `${added} JHU ASA event missions loaded`, count: added } : null;
     }
     case 'seed': {
       if (env.ALLOW_DEMO !== 'true') fail(403, 'Demo data is disabled on this installation.');

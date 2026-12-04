@@ -406,7 +406,7 @@ function players(data) {
 }
 
 function missions(data) {
-  return `${pageHeader('Mission catalog', 'Manage the pool of assignments across rounds.', button('Add mission', 'mission-new', { icon: 'plus', kind: 'primary' }))}
+  return `${pageHeader('Mission catalog', 'Manage the pool of assignments across rounds.', `<div class="ops-actions">${button('Load JHU ASA Missions (42)', 'load-event-missions', { icon: 'spark' })}${button('Add mission', 'mission-new', { icon: 'plus', kind: 'primary' })}</div>`)}
     <section class="ops-panel">
       ${panelHeader('Mission assignment')}
       <form class="ops-form ops-mission-policy" data-form="mission-policy" data-preserve>
@@ -939,6 +939,11 @@ const clickHandlers = {
   undo(id) {
     const player = state.data.players.find(item => item.id === id)
     if (player?.progress > 0) return editProgress(id, { progress: player.progress - 1 })
+  },
+  async 'load-event-missions'() {
+    if (await confirmed('Load all 42 JHU ASA missions?', 'Adds all 42 event missions to your catalog as active missions (skips any already loaded).', 'Load 42 missions')) {
+      await action('loadEventMissions', {}, 'JHU ASA missions loaded.')
+    }
   },
   async seed() {
     if (await confirmed('Load demo data?', 'This adds sample missions and fictional players to the demo environment.', 'Load demo data')) {
