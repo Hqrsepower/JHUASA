@@ -633,8 +633,13 @@ function screenView(state, revision, now) {
   const blockingAlert = round.events.some(entry => isAlert(entry) && !entry.cancelledAt && entry.endAt > now);
   const finale = round.phase === 'ended' && round.finaleEnabled && round.results && !blockingAlert && round.finale;
   const { players, survivors, completed } = round.results ?? {};
+  const roster = round.phase === 'lobby'
+    ? activePlayers(state)
+      .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt) || a.name.localeCompare(b.name))
+      .map(player => ({ id: player.id, name: player.name, avatar: playerAvatar(player) }))
+    : [];
   return {
-    round: sharedRound(round, now), event,
+    round: sharedRound(round, now), event, roster,
     finale: finale ? { ...finale, roundSummary: { players, survivors, completed } } : null,
     results: finale && finale.stage !== 'ended' ? publicResults(round.results) : null,
     serverTime: date(now), revision,

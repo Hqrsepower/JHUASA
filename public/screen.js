@@ -45,6 +45,9 @@ let summaryPageCount = 1;
 let lastSummaryActivity = 0;
 let gameOverStartedAt = new Map();
 let hasPaintedOnce = false;
+let lobbyRosterKey = '';
+let seenLobbyIds = new Set();
+let lobbyRosterRoundId = '';
 
 // --- Optional Web Audio API Synthesized Sound Effects ---
 let soundEnabled = false;
@@ -530,19 +533,29 @@ function logo() {
 }
 
 function idleScene() {
+  const isLobby = phase === 'lobby';
   const label = phase === 'live' ? 'Who’s hiding a secret?' :
     phase === 'ended' ? 'Round complete' : 'Waiting for Santa’s signal';
-  return `<section class="projection-idle projection-scene">
-    <div class="projection-idle-copy">
-      ${logo()}
-      <p class="projection-subtitle"><i></i>${label}<i></i></p>
-      <div id="projection-stage-timer" class="projection-stage-timer" hidden aria-live="off">
-        <span class="projection-stage-timer-dot" aria-hidden="true"></span>
-        <span class="projection-stage-timer-digits">00:00</span>
-        <span class="projection-stage-timer-tag"></span>
+  return `<section class="projection-idle projection-scene ${isLobby ? 'is-lobby' : ''}">
+    <div class="projection-idle-hero">
+      <div class="projection-idle-copy">
+        ${logo()}
+        <p class="projection-subtitle"><i></i>${label}<i></i></p>
+        <div id="projection-stage-timer" class="projection-stage-timer" hidden aria-live="off">
+          <span class="projection-stage-timer-dot" aria-hidden="true"></span>
+          <span class="projection-stage-timer-digits">00:00</span>
+          <span class="projection-stage-timer-tag"></span>
+        </div>
       </div>
+      <img class="projection-idle-art" src="/art/agent.svg" alt="" width="680" height="610">
     </div>
-    <img class="projection-idle-art" src="/art/agent.svg" alt="" width="680" height="610">
+    ${isLobby ? `<aside id="projection-lobby-roster" class="projection-lobby-roster" aria-label="Joined agents">
+      <div class="projection-lobby-bar">
+        <span class="projection-lobby-count" data-lobby-count><i></i><b>0</b> Agents joined</span>
+        <span class="projection-lobby-hint">Join on your phone to appear on screen</span>
+      </div>
+      <ul class="projection-lobby-grid" data-lobby-grid></ul>
+    </aside>` : ''}
   </section>`;
 }
 
@@ -1068,6 +1081,63 @@ function updateGameOverSummaryInPlace() {
   if (slot.innerHTML !== html) slot.innerHTML = html;
 }
 
+function updateLobbyRosterInPlace() {
+  if (currentSceneKind !== 'idle' || phase !== 'lobby' || !stage) return;
+  const box = stage.querySelector('#projection-lobby-roster');
+  if (!box) return;
+  const roundId = snapshot?.round?.id || '';
+  if (roundId !== lobbyRosterRoundId) {
+    lobbyRosterRoundId = roundId;
+    seenLobbyIds = new Set();
+    lobbyRosterKey = '';
+  }
+  const roster = Array.isArray(snapshot?.roster) ? snapshot.roster : [];
+  const nextKey = `${roundId}:${roster.map((p) => `${p.id}|${p.name}|${p.avatar}`).join(',')}`;
+  if (nextKey === lobbyRosterKey) return;
+  const hadBaseline = lobbyRosterKey !== '';
+  lobbyRosterKey = nextKey;
+
+  const countNode = box.querySelector('[data-lobby-count]');
+  if (countNode) {
+    const label = roster.length === 1 ? 'Agent joined' : 'Agents joined';
+    countNode.innerHTML = `<i></i><b>${roster.length}</b> ${label}`;
+  }
+
+  const grid = box.querySelector('[data-lobby-grid]');
+  if (!grid) return;
+
+  if (!roster.length) {
+    grid.className = 'projection-lobby-grid is-empty';
+    grid.innerHTML = '<li class="projection-lobby-empty">Waiting for the first undercover agent to sign in…</li>';
+    seenLobbyIds = new Set();
+    return;
+  }
+
+  const maxVisible = 36;
+  const visible = roster.slice(0, maxVisible);
+  const overflow = roster.length - visible.length;
+  const density = roster.length > 20 ? 'is-dense' : roster.length > 10 ? 'is-medium' : '';
+  grid.className = `projection-lobby-grid ${density}`.trim();
+
+  let newlyAdded = 0;
+  const itemsHtml = visible.map((player) => {
+    const isNew = hadBaseline && !seenLobbyIds.has(player.id);
+    if (isNew) newlyAdded += 1;
+    const src = avatarSrc(player.avatar, 'agent');
+    return `<li class="projection-lobby-chip ${isNew ? 'is-popping' : ''}">
+      <img src="${src}" data-fallback="/art/agent.svg" alt="" width="56" height="56">
+      <span>${esc(player.name)}</span>
+    </li>`;
+  }).join('');
+  const overflowHtml = overflow > 0
+    ? `<li class="projection-lobby-chip is-overflow"><span>+${overflow} more</span></li>`
+    : '';
+
+  grid.innerHTML = itemsHtml + overflowHtml;
+  seenLobbyIds = new Set(roster.map((p) => p.id));
+  if (newlyAdded > 0) playSound('tick');
+}
+
 // --- Main Paint Loop ---
 function resolveScene(now) {
   const event = snapshot.event;
@@ -1221,6 +1291,7 @@ function paint() {
     } else if (scene.kind === 'paused') {
       stage.innerHTML = pausedScene(scene.pausedByAlert);
     } else {
+      lobbyRosterKey = '';
       stage.innerHTML = idleScene();
     }
   }
@@ -1232,6 +1303,7 @@ function paint() {
   updateWinnerVerdictInPlace();
   updateSummaryVerdictsInPlace();
   updateGameOverSummaryInPlace();
+  updateLobbyRosterInPlace();
 
   if (countdown && Number.isFinite(scene.end)) {
     const remaining = Math.max(0, Math.ceil((scene.end - now) / 1000));
