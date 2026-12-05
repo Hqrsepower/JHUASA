@@ -10,6 +10,7 @@ const arrowIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 
 const soundOnIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg>';
 const soundOffIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6m0-6 6 6"/></svg>';
 const boltIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/></svg>';
+const bootIcon = '<svg viewBox="0 0 88 88" aria-hidden="true"><path d="M22 14h26l-3 28c6 5 16 8 24 6 5-1 9 2 8 7-1 8-12 16-28 17H22c-6 0-10-4-10-10V24c0-6 4-10 10-10Z" fill="#c92620" stroke="#ffe2a8" stroke-width="4" stroke-linejoin="round"/><path d="M16 24c4-5 11-5 15 0 4-5 11-5 15 0 3 4 4 7 4 7H12s1-3 4-7Z" fill="#fff6df" stroke="#ffe2a8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="77" cy="49" r="5" fill="#f5ca84"/><path d="M16 66h46" stroke="#6a1210" stroke-width="4" stroke-linecap="round"/></svg>';
 const ornamentIcon = '<svg viewBox="0 0 56 72" fill="none" aria-hidden="true"><path d="M28 1v22M22 25h12v8H22z"/><circle cx="28" cy="49" r="17"/><path d="M24 49h8m-4-4v8M12 44h8m16 0h8m-32 10h8m16 0h8"/></svg>';
 const flakeIcon = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 5v30M7 12.5l26 15m0-15-26 15M15 9l5 5 5-5m-10 22 5-5 5 5m8-14-7-2 2-7M7 23l7 2-2 7M7 17l7-2-2-7m21 15-7 2 2 7"/></svg>';
 
@@ -48,6 +49,20 @@ let hasPaintedOnce = false;
 let lobbyRosterKey = '';
 let seenLobbyIds = new Set();
 let lobbyRosterRoundId = '';
+let activeSceneTimers = [];
+let lastPlayedAlert = null;
+
+function clearSceneTimers() {
+  while (activeSceneTimers.length) {
+    window.clearTimeout(activeSceneTimers.pop());
+  }
+}
+
+function scheduleSceneCue(fn, delayMs) {
+  if (!Number.isFinite(delayMs) || delayMs < 0) return;
+  const timerId = window.setTimeout(fn, delayMs);
+  activeSceneTimers.push(timerId);
+}
 
 // --- Optional Web Audio API Synthesized Sound Effects ---
 let soundEnabled = false;
@@ -140,6 +155,17 @@ function playSound(kind) {
       playTone(ctx, { type: 'triangle', freq: 349.23, endFreq: 329.63, start: 0, duration: 0.22, gain: 0.08, filterFreq: 1400 });
       playTone(ctx, { type: 'triangle', freq: 311.13, endFreq: 277.18, start: 0.22, duration: 0.26, gain: 0.08, filterFreq: 1200 });
       playTone(ctx, { type: 'sawtooth', freq: 246.94, endFreq: 207.65, start: 0.46, duration: 0.48, gain: 0.055, filterFreq: 900 });
+    } else if (kind === 'approved') {
+      // Dramatic gavel slam + triumphant match-confirmed chord
+      playTone(ctx, { type: 'sine', freq: 165, endFreq: 68, start: 0, duration: 0.28, gain: 0.13, filterFreq: 480 });
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        playTone(ctx, { type: 'triangle', freq, start: 0.04 + i * 0.055, duration: 0.42, gain: 0.065, filterFreq: 3400 });
+      });
+    } else if (kind === 'eject') {
+      // Boot thwack + comic ejection swoosh out of the game
+      playTone(ctx, { type: 'sine', freq: 190, endFreq: 52, start: 0, duration: 0.22, gain: 0.14, filterFreq: 520 });
+      playTone(ctx, { type: 'triangle', freq: 380, endFreq: 980, start: 0.04, duration: 0.24, gain: 0.07, filterFreq: 2800 });
+      playTone(ctx, { type: 'sine', freq: 920, endFreq: 165, start: 0.26, duration: 0.62, gain: 0.07, filterFreq: 2200 });
     } else if (kind === 'tick') {
       playTone(ctx, { type: 'sine', freq: 880, start: 0, duration: 0.08, gain: 0.04, filterFreq: 2200 });
     } else if (kind === 'tick-final') {
@@ -310,6 +336,8 @@ function embers(count = 28) {
 function openGate(errorText = '') {
   stopWatching?.();
   stopWatching = undefined;
+  clearSceneTimers();
+  lastPlayedAlert = null;
   snapshot = undefined;
   lastClock = 0;
   phase = undefined;
@@ -580,20 +608,26 @@ function alertRibbon(text) {
   return `<div class="projection-alert-ribbon-track">${chunk.repeat(10)}</div>`;
 }
 
-function eliminationScene(event, age) {
+function eliminationScene(event, age, durationMs) {
   const compromised = event.type === 'compromised';
   const missionInfo = extractMission(event.mission, event.missionTitle);
+  const accusation = typeof event.accusation === 'string' ? event.accusation.trim() : '';
   const quip = (typeof event.quip === 'string' && event.quip.trim())
     ? event.quip.trim()
     : (compromised ? 'Sucks to suck — better luck next year!' : 'Two strikes, you’re out — better luck next year!');
-  const ribbonText = compromised ? '⚠ MISSION ALERT · COVER BLOWN ⚠' : '⚠ AGENT ELIMINATED · OUT OF LIVES ⚠';
+  const ribbonText = compromised ? '⚠ MISSION ALERT · AGENT REPORTED ⚠' : '⚠ AGENT ELIMINATED · OUT OF LIVES ⚠';
   const impactTitle = compromised ? 'MISSION ALERT' : 'AGENT ELIMINATED';
-  const impactSub = compromised ? 'COVER BLOWN!' : 'OUT OF LIVES!';
+  const impactSub = compromised ? 'AGENT REPORTED!' : 'OUT OF LIVES!';
+  const impactNote = compromised ? 'Anonymous tip under review…' : 'Final life lost!';
   const portraitSrc = avatarSrc(event.avatar, 'caught');
   const stampText = compromised ? 'CAUGHT!' : 'ELIMINATED';
-  const statusPill = compromised ? 'Mission compromised' : 'Out of lives';
+  const statusPill = compromised ? 'Anonymous report · Target exposed' : 'Out of lives';
+  const durationSec = Number.isFinite(durationMs) && durationMs > 0 ? durationMs / 1000 : 10;
+  const pace = Math.min(1, Math.max(0.45, durationSec / 8));
+  const sceneStyle = `style="--elapsed:${-Math.min(180, Math.max(0, age) / 1000)}s;--pace:${pace.toFixed(3)}"`;
+  const hasAccusation = Boolean(compromised && accusation);
 
-  return `<section class="projection-alert-scene projection-scene ${compromised ? 'is-compromised' : 'is-eliminated'}" ${elapsedStyle(age)}>
+  return `<section class="projection-alert-scene projection-scene ${compromised ? 'is-compromised' : 'is-eliminated'} ${hasAccusation ? 'has-accusation' : ''}" ${sceneStyle}>
     <div class="projection-alert-vignette" aria-hidden="true"></div>
     <div class="projection-alert-ribbon projection-alert-ribbon-top" aria-hidden="true">${alertRibbon(ribbonText)}</div>
     <div class="projection-alert-ribbon projection-alert-ribbon-bottom" aria-hidden="true">${alertRibbon(ribbonText)}</div>
@@ -604,6 +638,7 @@ function eliminationScene(event, age) {
       <div class="projection-alert-impact-banner">
         <span class="projection-alert-impact-kicker">⚠ ${impactTitle} ⚠</span>
         <strong>${impactSub}</strong>
+        <em class="projection-alert-impact-note">${impactNote}</em>
       </div>
       <div class="projection-envelope">
         <div class="projection-envelope-back"></div>
@@ -617,7 +652,23 @@ function eliminationScene(event, age) {
     <div class="projection-alert-reveal">
       <div class="projection-alert-portrait-wrap">
         <div class="projection-alert-medallion">
-          <img src="${portraitSrc}" data-fallback="/art/caught.svg" alt="" width="340" height="340">
+          <div class="projection-ejected-hole" aria-hidden="true">
+            <span class="projection-ejected-x">✕</span>
+            <strong>EJECTED</strong>
+            <span>Kicked out of the game</span>
+          </div>
+          <div class="projection-eject-impact" aria-hidden="true">
+            <span class="projection-eject-burst"></span>
+            <i class="projection-eject-spark s1">✦</i>
+            <i class="projection-eject-spark s2">✸</i>
+            <i class="projection-eject-spark s3">★</i>
+            <i class="projection-eject-spark s4">✦</i>
+            <b class="projection-eject-word">BOOTED!</b>
+          </div>
+          <div class="projection-eject-boot" aria-hidden="true">${bootIcon}</div>
+          <div class="projection-alert-elf-actor">
+            <img src="${portraitSrc}" data-fallback="/art/caught.svg" alt="" width="340" height="340">
+          </div>
         </div>
         <span class="projection-slammed-stamp">${stampText}</span>
       </div>
@@ -625,19 +676,40 @@ function eliminationScene(event, age) {
       <div class="projection-alert-details">
         <p class="projection-alert-status-pill">${statusPill}</p>
         <h1>${esc(event.name || 'Agent')}</h1>
-        <p class="projection-alert-quip">“${esc(quip)}”</p>
-        ${compromised ? (missionInfo.description ? `<div class="projection-revealed-mission">
-          <span class="projection-dossier-label">Secret mission revealed</span>
-          ${missionInfo.title ? `<strong class="projection-dossier-title">${esc(missionInfo.title)}</strong>` : ''}
-          <p>${esc(missionInfo.description)}</p>
-        </div>` : '') : `<div class="projection-classified-badge">
+
+        ${compromised ? `<div class="projection-report-case">
+          ${hasAccusation ? `<div class="projection-accusation-card">
+            <div class="projection-accusation-head">
+              <span class="projection-accusation-label">Reported For</span>
+              <span class="projection-anon-chip">Anonymous tip</span>
+            </div>
+            <p class="projection-accusation-text">“${esc(accusation)}”</p>
+          </div>` : ''}
+
+          <div class="projection-approved-verdict" role="status">
+            <span class="projection-approved-glow" aria-hidden="true"></span>
+            <span class="projection-approved-badge">✓ APPROVED · MATCH CONFIRMED!</span>
+          </div>
+
+          ${missionInfo.description ? `<div class="projection-revealed-mission">
+            <span class="projection-dossier-label">The Real Secret Mission</span>
+            ${missionInfo.title ? `<strong class="projection-dossier-title">${esc(missionInfo.title)}</strong>` : ''}
+            <p>${esc(missionInfo.description)}</p>
+          </div>` : ''}
+        </div>` : `<div class="projection-classified-badge">
           ${icon('lock')}
           <div>
             <strong>Classified</strong>
             <span>Secret mission remains classified</span>
           </div>
         </div>`}
+
+        <p class="projection-alert-quip">“${esc(quip)}”</p>
       </div>
+    </div>
+
+    <div class="projection-alert-pause-note" aria-live="polite">
+      <i></i><span>Game paused · Waiting for Santa’s signal to resume</span>
     </div>
   </section>`;
 }
@@ -1155,7 +1227,18 @@ function resolveScene(now) {
   }
   if (active && (event.type === 'compromised' || event.type === 'eliminated')) {
     if (event.name || event.title || event.message) {
-      return { kind: event.type, key: `event/${event.id}`, mode: 'alert', event, age: now - start };
+      const durationMs = Number.isFinite(end) && Number.isFinite(start) ? Math.max(2000, end - start) : 10000;
+      return {
+        kind: event.type,
+        key: `event/${event.id}`,
+        mode: 'alert',
+        event,
+        age: now - start,
+        durationMs,
+        start,
+        end: Number.isFinite(end) ? end : start + durationMs,
+        holding: false,
+      };
     }
   }
   if (active && event.type === 'announcement') {
@@ -1222,9 +1305,29 @@ function resolveScene(now) {
     return { kind: 'summary', key: `finale/${roundId}/summary`, mode: 'spotlight' };
   }
 
-  // Paused (regular vs alert-paused)
+  // Paused (regular vs alert-paused; holds settled catch reveal until resumed)
   if (phase === 'paused') {
     const byAlert = Boolean(round?.pausedByAlert);
+    if (
+      byAlert &&
+      lastPlayedAlert &&
+      lastPlayedAlert.roundId === roundId &&
+      !active &&
+      !event &&
+      now >= lastPlayedAlert.end
+    ) {
+      return {
+        kind: lastPlayedAlert.event.type,
+        key: `event/${lastPlayedAlert.event.id}`,
+        mode: 'alert',
+        event: lastPlayedAlert.event,
+        age: now - lastPlayedAlert.start,
+        durationMs: Math.max(2000, lastPlayedAlert.end - lastPlayedAlert.start),
+        start: lastPlayedAlert.start,
+        end: lastPlayedAlert.end,
+        holding: true,
+      };
+    }
     return {
       kind: 'paused',
       key: `round/${roundId}/paused/${byAlert ? 'alert' : 'manual'}`,
@@ -1232,6 +1335,8 @@ function resolveScene(now) {
       pausedByAlert: byAlert,
     };
   }
+
+  lastPlayedAlert = null;
 
   // Idle (lobby / live)
   return {
@@ -1252,6 +1357,7 @@ function paint() {
 
   if (scene.key !== view) {
     const isFreshTransition = hasPaintedOnce;
+    clearSceneTimers();
     view = scene.key;
     currentSceneKind = scene.kind;
     countdown = undefined;
@@ -1261,8 +1367,24 @@ function paint() {
     renderedVerdict = undefined;
 
     if (scene.kind === 'compromised' || scene.kind === 'eliminated') {
-      stage.innerHTML = eliminationScene(scene.event, scene.age);
-      if (isFreshTransition && scene.age < 2500) playSound(scene.kind);
+      lastPlayedAlert = {
+        roundId: snapshot.round?.id || 'round',
+        event: scene.event,
+        start: scene.start,
+        end: scene.end,
+      };
+      stage.innerHTML = eliminationScene(scene.event, scene.age, scene.durationMs);
+      if (isFreshTransition && !scene.holding) {
+        const pace = Math.min(1, Math.max(0.45, (scene.durationMs || 8000) / 8000));
+        const hasAccusation = Boolean(typeof scene.event.accusation === 'string' && scene.event.accusation.trim());
+        if (scene.age < 2500) playSound(scene.kind);
+        if (scene.kind === 'compromised') {
+          scheduleSceneCue(() => playSound('approved'), Math.round((hasAccusation ? 3150 : 1950) * pace) - scene.age);
+          scheduleSceneCue(() => playSound('eject'), Math.round((hasAccusation ? 5200 : 4100) * pace) - scene.age);
+        } else {
+          scheduleSceneCue(() => playSound('eject'), Math.round(3100 * pace) - scene.age);
+        }
+      }
     } else if (scene.kind === 'announcement') {
       stage.innerHTML = announcementScene(scene.event, scene.age);
     } else if (scene.kind === 'countdown') {
@@ -1299,6 +1421,10 @@ function paint() {
   hasPaintedOnce = true;
 
   // In-place live updates (zero flicker)
+  if (scene.kind === 'compromised' || scene.kind === 'eliminated') {
+    const alertNode = stage.querySelector('.projection-alert-scene');
+    if (alertNode) alertNode.classList.toggle('is-paused-hold', Boolean(scene.holding));
+  }
   updateTimers(now);
   updateWinnerVerdictInPlace();
   updateSummaryVerdictsInPlace();

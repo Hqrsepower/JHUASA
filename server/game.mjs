@@ -185,7 +185,7 @@ function controlTimer(round, input, now) {
 function newRound(settings, now) {
   return {
     id: id(), phase: 'lobby', createdAt: date(now), startedAt: null, endedAt: null,
-    lateJoin: settings?.lateJoin ?? true, delay: settings?.delay ?? 5, duration: settings?.duration ?? 8,
+    lateJoin: settings?.lateJoin ?? true, delay: settings?.delay ?? 5, duration: settings?.duration ?? 12,
     uniqueMissions: settings?.uniqueMissions ?? false,
     timer: newTimer(settings?.timer), pauseOnCatch: settings?.pauseOnCatch ?? true, pausedByAlert: false, finale: null,
     states: {}, reports: [], events: [], results: null, finaleEnabled: false,
@@ -505,10 +505,16 @@ function queueEvent(state, type, payload, now, { delay = 0, duration = state.rou
 function eventView(event, now, details = true) {
   const schedule = { id: event.id, type: event.type, createdAt: date(event.createdAt), startAt: date(event.startAt), endAt: date(event.endAt), status: eventStatus(event, now) };
   if (!details) return schedule;
-  return { ...schedule, avatar: event.avatar ?? null, quip: event.quip ?? null, title: event.title ?? null, message: event.message ?? null, name: event.name ?? null, mission: event.mission ?? null };
+  return {
+    ...schedule,
+    avatar: event.avatar ?? null, quip: event.quip ?? null, title: event.title ?? null,
+    message: event.message ?? null, name: event.name ?? null,
+    mission: event.mission ?? null, missionTitle: event.missionTitle ?? null,
+    accusation: event.accusation ?? null,
+  };
 }
 function isAlert(event) { return event.type === 'compromised' || event.type === 'eliminated'; }
-function setLives(state, player, entry, lives, now, revealMission = false, reason = '') {
+function setLives(state, player, entry, lives, now, revealMission = false, reason = '', details = {}) {
   const wasAlive = entry.lives > 0;
   entry.lives = lives;
   if (lives > 0) {
@@ -526,6 +532,8 @@ function setLives(state, player, entry, lives, now, revealMission = false, reaso
     name: player.name, avatar: playerAvatar(player), quip,
     message: reason || quip,
     mission: revealMission ? entry.mission?.description ?? null : null,
+    missionTitle: revealMission ? entry.mission?.title ?? null : null,
+    accusation: revealMission ? details.accusation ?? null : null,
   }, now, { delay: state.round.delay });
 }
 
@@ -889,7 +897,8 @@ function reviewReport(state, input, now, reviewer) {
   }
   Object.assign(report, { status: decision, reviewedAt: date(now), reviewedBy: reviewer });
   if (decision === 'approved') {
-    setLives(state, target, targetState, 0, now, true);
+    const accusation = report.guessText ?? report.guess?.description ?? report.guess?.title ?? null;
+    setLives(state, target, targetState, 0, now, true, '', { accusation });
     const shouldPause = input.pauseGame === undefined ? Boolean(state.round.pauseOnCatch) : boolean(input.pauseGame, 'pause on catch');
     if (shouldPause && state.round.phase === 'live') {
       advancePhase(state, 'paused', now);
@@ -1146,8 +1155,8 @@ function applyStaffAction(state, input, now, env, prepared, reviewer) {
     case 'replay': {
       const previous = round.events.find(event => event.id === entityId(input.id));
       if (!previous) fail(404, 'That presentation event is no longer available.');
-      const { type, title, message, name, avatar, quip, mission, startAt, endAt } = previous;
-      const event = queueEvent(state, type, { title, message, name, avatar, quip, mission }, now, { duration: (endAt - startAt) / 1000 });
+      const { type, title, message, name, avatar, quip, mission, missionTitle, accusation, startAt, endAt } = previous;
+      const event = queueEvent(state, type, { title, message, name, avatar, quip, mission, missionTitle, accusation }, now, { duration: (endAt - startAt) / 1000 });
       if (type === 'winners') round.finaleEnabled = true;
       return { detail: title ?? type, eventId: event.id };
     }
